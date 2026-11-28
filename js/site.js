@@ -226,7 +226,7 @@ if (dest && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Camadas do método: a foto brota quando entra na tela
 const camadas = $$('.camada');
 if (camadas.length && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.25});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.12});
   camadas.forEach(c => io.observe(c));
 } else camadas.forEach(c => c.classList.add('visto'));
 
@@ -291,6 +291,15 @@ const naTela = (el, cb, opt) => { const io = new IntersectionObserver(es => es.f
 // Raiz: cresce conforme o scroll atravessa as camadas; folhas de costela no "Quem cuida"
 (() => {
   const cam = $('.camadas'), sobre = $('.sobre'); let pend = false;
+  const raiz = cam && $('.raiz', cam);
+  if (raiz) {
+    const paths = $$('path', raiz); paths.forEach(p => p.dataset.d = p.getAttribute('d'));
+    const escala = () => {
+      const h = cam.offsetHeight; raiz.setAttribute('viewBox', `0 0 120 ${h}`);
+      paths.forEach(p => { let i = 0; p.setAttribute('d', p.dataset.d.replace(/-?\d+(?:\.\d+)?/g, n => (i++ % 2 ? +n * h / 1000 : +n * 1.2).toFixed(1))); });
+    };
+    escala(); addEventListener('resize', escala); addEventListener('load', escala);
+  }
   const upd = () => {
     pend = false;
     if (cam) { const r = cam.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)); cam.style.setProperty('--r', p.toFixed(4)); }

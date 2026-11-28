@@ -143,7 +143,7 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* Raiz que cresce com o scroll, entre as camadas */
 .raiz{position:absolute;top:0;bottom:0;left:50%;width:120px;height:100%;margin-left:-60px;z-index:4;pointer-events:none;overflow:visible}
-.raiz path{fill:none;stroke:#efe6d2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--r,0))}
+.raiz path{fill:none;stroke:#efe6d2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--r,0))}
 .raiz-tronco{stroke-width:3;filter:drop-shadow(0 0 6px #0006)}
 .raiz-ramo{stroke-width:1.6;opacity:.85;stroke-dashoffset:clamp(0,calc(1 - (var(--r,0) - var(--y)) * 12),1)}
 @media (max-width:860px){.raiz{display:none}}
