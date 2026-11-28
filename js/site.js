@@ -365,8 +365,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
     }
   });
   pontos.forEach(([x, y], i) => {
-    if (i % 4 === 3) return;
-    const a = .74 + (i / pontos.length) * .14 + rnd() * .03, s = (.8 + rnd() * .5).toFixed(2);
+    const a = .74 + (i / pontos.length) * .14 + rnd() * .03, s = (1 + rnd() * .55).toFixed(2);
     html += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><g class="flor" style="--a:${a.toFixed(3)};--b:${(a + .05).toFixed(3)}"><circle cx="-4" cy="-2" r="6"/><circle cx="4" cy="-3" r="6"/><circle cx="0" cy="4" r="6"/><circle class="miolo" cx="0" cy="0" r="1.8"/></g></g>`;
   });
   copa.innerHTML = html;
@@ -408,7 +407,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
   const mato = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); S = box.clientWidth; cv.width = cv.height = S * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, S, S); seed = 3; feito = false; grid.classList.remove('feito');
-    const n = 1500;
+    const n = 2600;
     for (let i = 0; i < n; i++) {
       const x = rnd(), y = rnd(); if (!dentro(x, y)) continue;
       const px = x * S, py = y * S, tipo = rnd(), cor = VERDES[(rnd() * VERDES.length) | 0], esc = S / 600;
@@ -428,7 +427,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
     if (!feito && resta <= 22) { feito = true; grid.classList.add('feito'); cv.style.transition = 'opacity .8s'; cv.style.opacity = 0; status.textContent = 'Coroamento feito. Agora a planta respira.'; }
   };
   const limpa = (x, y) => {
-    ctx.globalCompositeOperation = 'destination-out'; const r = S * .055;
+    ctx.globalCompositeOperation = 'destination-out'; const r = S * .075;
     const g = ctx.createRadialGradient(x, y, r * .3, x, y, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     const pts = ultimo ? Math.max(1, Math.ceil(Math.hypot(x - ultimo[0], y - ultimo[1]) / (r * .4))) : 1;
@@ -530,7 +529,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
   cv.addEventListener('pointerleave', () => { mx = -999; });
   cv.addEventListener('pointerdown', e => {
     const r = cv.getBoundingClientRect();
-    flores.push({ x: e.clientX - r.left, tipo: TIPOS[prox++ % TIPOS.length], s: .8 + Math.random() * .35, t0: performance.now() });
+    flores.push({ x: e.clientX - r.left, tipo: TIPOS[prox++ % TIPOS.length], s: 1 + Math.random() * .3, t0: performance.now() });
     if (flores.length > 30) flores.shift();
     flores.sort((a, b) => a.s - b.s);
     cv.parentElement.classList.add('plantou');
