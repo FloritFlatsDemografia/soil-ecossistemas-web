@@ -13,7 +13,7 @@ const PROJETOS = [
   { id:'jardim-muro-verde', cat:'jardins', grande:true,
     titulo:'Canteiro de folhagens contornando o gramado', onde:'Residência em Londrina',
     texto:'Canteiro sinuoso ao longo do muro, com folhagens em alturas diferentes e bordas em pedrisco branco. A cliente mandou depois: "Está lindo mesmo! Estamos amando."',
-    fotos:['hero-jardim','cliente-2','cliente-3','cliente-4','cliente-5'], plantas:[] },
+    fotos:['cliente-3','cliente-2','hero-jardim','cliente-4','cliente-5'], plantas:[] },
   { id:'jardim-oriental', cat:'jardins',
     titulo:'Jardim oriental', onde:'Residência em Londrina',
     texto:'Bambus para dar altura e privacidade, podocarpos e buxinhos podados em bola e pedras naturais com lanterna japonesa.',
