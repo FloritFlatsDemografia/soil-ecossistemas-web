@@ -234,7 +234,7 @@ if (camadas.length && 'IntersectionObserver' in window) {
 const ad = $('.ad');
 if (ad) {
   const range = $('.ad-range', ad), antes = $('.ad-antes', ad), depois = $('.ad-depois', ad), leg = $('.ad-legenda');
-  const pos = v => ad.style.setProperty('--p', v + '%');
+  const pos = v => { ad.style.setProperty('--p', v + '%'); ad.style.setProperty('--pv', v); };
   range.addEventListener('input', () => pos(range.value));
   const ALT = {entrada:['terra exposta junto ao portão','canteiro de pedrisco com palmeira junto ao portão'], faixa:['faixa de terra ao longo da cerca viva','faixa coberta com pedrisco ao longo da cerca viva'], garagem:['floreira vazia na garagem','floreira da garagem plantada com agapantos']};
   $$('.ad-tabs button').forEach(b => b.addEventListener('click', () => {
@@ -382,18 +382,63 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
   addEventListener('resize', upd); upd();
 })();
 
-// Lente do agrônomo: índice de vegetação calculado a partir da foto
+
+// Beija-flor: de vez em quando atravessa a tela e para perto de uma flor
 (() => {
-  const L = $('.lente'); if (!L) return;
-  const bt = $('.lente-bt', L);
-  const pos = e => { const r = L.getBoundingClientRect(); L.style.setProperty('--lx', (e.clientX - r.left) + 'px'); L.style.setProperty('--ly', (e.clientY - r.top) + 'px'); };
-  L.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || L.classList.contains('cheia')) return; pos(e); L.classList.add('ativa'); });
-  L.addEventListener('pointerleave', () => L.classList.remove('ativa'));
-  bt.addEventListener('click', e => {
-    e.stopPropagation(); const on = !L.classList.contains('cheia');
-    if (on) { const r = L.getBoundingClientRect(), b = bt.getBoundingClientRect(); L.style.setProperty('--lx', (b.left - r.left + b.width / 2) + 'px'); L.style.setProperty('--ly', (b.top - r.top) + 'px'); L.classList.remove('ativa'); }
-    L.classList.toggle('cheia', on); bt.setAttribute('aria-pressed', on); bt.textContent = on ? 'Ver a foto normal' : 'Ver como o agrônomo';
-  });
+  const bf = $('.beija-flor'); if (!bf || calmo) return;
+  let vezes = 0;
+  const alvo = () => {
+    const cands = [$('.ipes'), $('.slide.ativo'), $('.l-reforma.on'), $('.gramado.plantou'), $('.ad')].filter(Boolean);
+    for (const el of cands) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > innerHeight * .2) return r; }
+    return null;
+  };
+  const voa = () => {
+    if (document.hidden || vezes > 4) return agenda();
+    vezes++;
+    const W = innerWidth, H = innerHeight, daEsq = Math.random() < .5;
+    const r = alvo(), px = r ? Math.min(W - 140, Math.max(60, r.left + r.width * (.3 + Math.random() * .4))) : W * (.35 + Math.random() * .3);
+    const py = r ? Math.min(H - 140, Math.max(90, r.top + r.height * .35)) : H * (.3 + Math.random() * .3);
+    const x0 = daEsq ? -120 : W + 40, x2 = daEsq ? W + 40 : -120, y0 = py + (Math.random() - .5) * 200;
+    bf.classList.toggle('esq', !daEsq);
+    const k = [
+      { transform: `translate(${x0}px,${y0}px)`, opacity: 1, offset: 0 },
+      { transform: `translate(${(x0 + px) / 2}px,${py - 60}px)`, opacity: 1, offset: .22 },
+      { transform: `translate(${px}px,${py}px)`, opacity: 1, offset: .38 },
+      { transform: `translate(${px + 6}px,${py - 8}px)`, opacity: 1, offset: .5 },
+      { transform: `translate(${px - 4}px,${py + 4}px)`, opacity: 1, offset: .62 },
+      { transform: `translate(${px}px,${py}px)`, opacity: 1, offset: .7 },
+      { transform: `translate(${(px + x2) / 2}px,${py - 120}px)`, opacity: 1, offset: .86 },
+      { transform: `translate(${x2}px,${py - 200}px)`, opacity: 1, offset: 1 }
+    ];
+    bf.animate(k, { duration: 6500, easing: 'ease-in-out' }).onfinish = () => { bf.style.opacity = 0; agenda(); };
+  };
+  const agenda = () => setTimeout(voa, 30000 + Math.random() * 25000);
+  setTimeout(voa, 14000);
+})();
+
+// Trepadeira: cresce com a página; cada folha leva a uma seção
+(() => {
+  const nav = $('.trepadeira'); if (!nav) return;
+  const SEC = [['inicio','Início'],['como-trabalhamos','Como trabalhamos'],['destaque','Projeto em destaque'],['projetos','Projetos'],['arvores','260 árvores'],['antes-e-depois','Antes e depois'],['manutencao','Manutenção'],['servicos','Serviços'],['sobre','Quem cuida'],['orcamento','Orçamento']]
+    .map(([id, nome]) => [document.getElementById(id), nome]).filter(([el]) => el);
+  const ol = $('.trep-folhas', nav);
+  const total = () => document.documentElement.scrollHeight - innerHeight;
+  ol.innerHTML = SEC.map(([el, nome], i) => `<li><button type="button" aria-label="Ir para ${nome}"></button><span class="rot">${nome}</span></li>`).join('');
+  const lis = $$('li', ol);
+  const posicoes = () => SEC.forEach(([el], i) => { const y = Math.min(1, Math.max(0, (el.getBoundingClientRect().top + scrollY) / total())); lis[i].style.setProperty('--y', (y * 100).toFixed(2) + '%'); lis[i].dataset.y = y; });
+  lis.forEach((li, i) => $('button', li).addEventListener('click', () => SEC[i][0].scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' })));
+  let pend = false;
+  const upd = () => {
+    pend = false; const p = Math.min(1, Math.max(0, scrollY / total()));
+    nav.style.setProperty('--tp', p.toFixed(4));
+    let atual = 0; lis.forEach((li, i) => { const ok = p + .004 >= +li.dataset.y; li.classList.toggle('passou', ok); if (ok) atual = i; });
+    lis.forEach((li, i) => li.classList.toggle('atual', i === atual));
+  };
+  posicoes(); upd();
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(upd); } }, {passive:true});
+  addEventListener('resize', () => { posicoes(); upd(); });
+  addEventListener('load', () => { posicoes(); upd(); });
+  setTimeout(() => { posicoes(); upd(); }, 2500);
 })();
 
 // Coroamento: limpar o mato com o mouse ou o dedo

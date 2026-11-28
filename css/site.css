@@ -167,7 +167,7 @@ p{margin:0 0 1em;max-width:62ch}
 .ipes-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .ipes-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ipes-in{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;width:min(100% - 2.5rem,var(--wrap))}
-.ipes .ipes-num{margin:0 0 1rem;font-size:clamp(6rem,15vw,13rem);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ipe);font-variant-numeric:tabular-nums}
+.ipes .ipes-num{opacity:clamp(0,calc((var(--q) - .05) * 12),1);transform:translateY(calc(clamp(0,(.13 - var(--q)) * 10,1) * 20px));margin:0 0 1rem;font-size:clamp(6rem,15vw,13rem);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ipe);font-variant-numeric:tabular-nums}
 .ipes h2{font-size:clamp(1.7rem,3vw,2.8rem);max-width:20ch;margin-bottom:1rem}
 .ipes p{color:#dfe3d2;max-width:46ch}
 .ipe{width:100%;height:min(82vh,720px);overflow:visible}
@@ -193,21 +193,6 @@ p{margin:0 0 1em;max-width:62ch}
   .ipes h2{font-size:1.5rem}.ipes p{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){.ipes{height:auto;--q:1}.ipes-pin{position:relative;height:auto;padding:5rem 0}}
-
-/* Lente do agrônomo (etapa 1) */
-.lente{cursor:crosshair}
-.camada-foto .lente-img{clip-path:circle(0 at var(--lx,50%) var(--ly,50%))!important;transform:none!important;transition:clip-path .35s cubic-bezier(.2,.7,.2,1)!important;z-index:1}
-.lente.ativa .lente-img{clip-path:circle(130px at var(--lx,50%) var(--ly,50%))!important;transition:clip-path .2s ease-out!important}
-.lente.cheia .lente-img{clip-path:circle(150% at var(--lx,50%) var(--ly,50%))!important;transition:clip-path .9s cubic-bezier(.6,0,.2,1)!important}
-.lente-anel{position:absolute;z-index:2;left:var(--lx,50%);top:var(--ly,50%);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:2px solid #F0F1EAcc;box-shadow:0 0 0 1px #0003,0 10px 30px #0005;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;pointer-events:none}
-.lente.ativa .lente-anel{opacity:1;transform:none}
-.lente-info{position:absolute;z-index:3;left:1rem;bottom:1rem;right:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
-.lente-bt{font:600 .9rem var(--sans);padding:.65em 1.1em;border-radius:999px;border:0;background:var(--calcario);color:var(--tinta);cursor:pointer;box-shadow:0 4px 14px #0004}
-.lente-bt[aria-pressed="true"]{background:var(--ipe)}
-.lente-legenda{display:grid;grid-template-columns:auto auto;gap:.2rem .6rem;background:#1d2316cc;backdrop-filter:blur(6px);padding:.5rem .8rem;border-radius:12px;font-size:.75rem;color:#e3e7d8;opacity:0;transition:opacity .3s}
-.lente-legenda i{grid-column:1/-1;display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,#8c1616,#d64a20,#f4b028,#c4da40,#48b03e,#0c702e);width:180px}
-.lente-legenda small:last-child{text-align:right}
-.lente.ativa .lente-legenda,.lente.cheia .lente-legenda{opacity:1}
 
 /* Coroamento interativo */
 .coroa-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:clamp(4rem,8vw,6rem)}
@@ -463,6 +448,52 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .guia h3{margin-bottom:.5rem}
 .guia p{margin:0;color:var(--tinta-2);font-size:.97rem}
 @media (max-width:860px){.guias{grid-template-columns:1fr}}
+
+
+/* Luz filtrada pelas folhas nas fotos dos projetos */
+.proj .foto::after{content:"";position:absolute;inset:-25%;pointer-events:none;opacity:0;transition:opacity .7s ease;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%231c2a10' fill-opacity='.55'%3E%3Cellipse cx='60' cy='70' rx='46' ry='18' transform='rotate(-30 60 70)'/%3E%3Cellipse cx='150' cy='40' rx='40' ry='15' transform='rotate(25 150 40)'/%3E%3Cellipse cx='250' cy='90' rx='52' ry='20' transform='rotate(-10 250 90)'/%3E%3Cellipse cx='90' cy='190' rx='44' ry='16' transform='rotate(40 90 190)'/%3E%3Cellipse cx='210' cy='210' rx='58' ry='22' transform='rotate(-35 210 210)'/%3E%3Cellipse cx='320' cy='230' rx='40' ry='15' transform='rotate(15 320 230)'/%3E%3Cellipse cx='40' cy='300' rx='50' ry='18' transform='rotate(-20 40 300)'/%3E%3Cellipse cx='160' cy='320' rx='42' ry='16' transform='rotate(30 160 320)'/%3E%3Cellipse cx='290' cy='330' rx='48' ry='18' transform='rotate(-40 290 330)'/%3E%3C/g%3E%3C/svg%3E") 0 0/360px 360px}
+.proj .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(60% 50% at 30% 20%,#fff3c41f,transparent 70%);mix-blend-mode:screen}
+.proj:hover .foto::after{opacity:1}
+.proj:hover .foto::before{opacity:1}
+@media (prefers-reduced-motion:no-preference){.proj:hover .foto::after{animation:brisa 7s ease-in-out infinite alternate}}
+@keyframes brisa{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(2%,-1.5%) rotate(1deg)}70%{transform:translate(-1.5%,1%) rotate(-.6deg)}100%{transform:translate(1%,2%) rotate(.8deg)}}
+.proj .n,.proj .etiqueta{z-index:2}
+
+/* Antes e depois: alça de folha e brotos que nascem quando o "depois" aparece */
+.ad-linha span.ad-folha{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--calcario);box-shadow:0 6px 20px #0005;display:grid;place-items:center}
+.ad-linha span.ad-folha::before{display:none}
+.ad-folha svg{width:34px;height:34px;transform:rotate(calc((50 - var(--pv,50)) * .6deg));transition:transform .2s}
+.ad-folha svg path:first-child{fill:#4f7d2c}
+.ad-folha .nerv{fill:none;stroke:#cfe0b5;stroke-width:1.6;stroke-linecap:round}
+.broto{position:absolute;left:1px;width:22px;height:12px;--k:clamp(0,calc(((100 - var(--pv,50)) / 100 - var(--t)) * 6),1);transform:scale(var(--k)) rotate(-25deg);transform-origin:0 50%;background:#6f9a3a;border-radius:0 100% 0 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.broto.e{left:auto;right:1px;transform:scale(var(--k)) rotate(205deg);transform-origin:100% 50%;border-radius:100% 0 100% 0}
+
+/* Beija-flor */
+.beija-flor{position:fixed;left:0;top:0;z-index:60;width:84px;pointer-events:none;opacity:0;will-change:transform}
+.beija-flor svg{width:100%;height:auto;display:block;overflow:visible}
+.beija-flor.esq svg{transform:scaleX(-1)}
+.bf-tronco,.bf-cabeca{fill:#2f8f5b}.bf-cauda{fill:#1f5f3e}.bf-bico{fill:#2a2a22}.bf-olho{fill:#111}.bf-gola{fill:#d1313f}
+.bf-asa path{fill:#7fbf8f;opacity:.85}
+.bf-asa{transform-origin:52px 36px;animation:asa .07s linear infinite alternate}
+@keyframes asa{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+
+/* Trepadeira: navegação que cresce com a página */
+.trepadeira{position:fixed;right:10px;top:16vh;height:62vh;width:44px;z-index:45;display:none}
+@media (min-width:1180px) and (hover:hover){.trepadeira{display:block}}
+.trep-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trep-caule{fill:none;stroke:#6f9a3a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--tp,0));filter:drop-shadow(0 0 2px #0006)}
+.trep-folhas{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.trep-folhas li{position:absolute;left:50%;top:var(--y)}
+.trep-folhas button{position:absolute;width:22px;height:13px;margin-top:-6px;padding:0;border:0;cursor:pointer;background:#6f9a3a;border-radius:0 100% 0 100%;transform-origin:0 50%;transform:rotate(-30deg) scale(.35);opacity:.5;box-shadow:0 0 0 1.5px #F0F1EAcc;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s,background .3s}
+.trep-folhas li:nth-child(even) button{right:0;transform-origin:100% 50%;border-radius:100% 0 100% 0;transform:rotate(30deg) scale(.35)}
+.trep-folhas li:nth-child(odd) button{left:0}
+.trep-folhas li.passou button{transform:rotate(-30deg) scale(1);opacity:1}
+.trep-folhas li:nth-child(even).passou button{transform:rotate(30deg) scale(1)}
+.trep-folhas li.atual button{background:var(--ipe)}
+.trep-folhas button:hover,.trep-folhas button:focus-visible{background:var(--terra);opacity:1}
+.trep-folhas .rot{position:absolute;right:30px;top:-12px;white-space:nowrap;background:var(--tinta);color:var(--calcario);font:500 .8rem var(--sans);padding:.3em .7em;border-radius:999px;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.trep-folhas li:hover .rot,.trep-folhas li:focus-within .rot{opacity:1;transform:none}
 
 /* Grama que reage ao mouse, em cima do rodapé */
 .gramado{position:relative}
