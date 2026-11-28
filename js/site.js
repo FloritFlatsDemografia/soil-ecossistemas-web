@@ -37,7 +37,7 @@ const PROJETOS = [
   { id:'terreno-3000', cat:'jardins', grande:true,
     titulo:'Projeto e implantação em terreno de 3.000 m²', onde:'Residência em Londrina',
     texto:'Do projeto no papel à obra: 1.500 m² de grama-esmeralda e sete palmeiras rabo-de-raposa acompanhando a casa.',
-    fotos:['terreno-1','terreno-2','terreno-3','terreno-4','terreno-projeto'],
+    fotos:['terreno-2','terreno-1','terreno-3','terreno-4','terreno-projeto'],
     plantas:[['Palmeira rabo-de-raposa (7)','Wodyetia bifurcata'],['Grama-esmeralda (1.500 m²)','Zoysia japonica']] },
   { id:'baixa-manutencao', cat:'jardins',
     titulo:'Jardim de baixa manutenção', onde:'Residência em Londrina',
@@ -189,6 +189,7 @@ if (grade) {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname + '#projetos'));
   const h = location.hash.slice(1); if (PROJETOS.some(p => p.id === h)) abre(h);
+  $$('[data-abre]').forEach(b => b.addEventListener('click', () => abre(b.dataset.abre)));
 }
 
 // Orçamento: monta a mensagem e abre o WhatsApp
@@ -206,6 +207,20 @@ if (form) form.addEventListener('submit', e => {
   if (fd.get('msg')) linhas.push(fd.get('msg'));
   window.open(waLink(linhas.join('\n')), '_blank', 'noopener');
 });
+
+// Projeto em destaque: progresso do scroll vira --p (0 a 1)
+const dest = $('.destaque');
+if (dest && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let pend = false;
+  const upd = () => {
+    pend = false;
+    const r = dest.getBoundingClientRect(), total = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, (-r.top + innerHeight * .15) / (total * .7)));
+    dest.style.setProperty('--p', p.toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(upd); } }, {passive:true});
+  addEventListener('resize', upd); upd();
+}
 
 // Camadas do método: a foto brota quando entra na tela
 const camadas = $$('.camada');
