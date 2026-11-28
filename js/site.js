@@ -91,6 +91,26 @@ const ICO = {
   wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>'
 };
 
+document.documentElement.classList.add('js');
+
+// Intro: o logo cresce e a página entra (uma vez por sessão)
+(() => {
+  const html = document.documentElement, intro = document.getElementById('intro');
+  if (!intro) return;
+  if (!html.classList.contains('com-intro')) { intro.remove(); return; }
+  let saiu = false;
+  const sair = () => {
+    if (saiu) return; saiu = true;
+    try { sessionStorage.setItem('soil-intro', '1'); } catch (e) {}
+    intro.classList.add('sai'); html.classList.add('intro-fora');
+    setTimeout(() => { html.classList.remove('com-intro', 'intro-fora'); intro.remove(); }, 1050);
+  };
+  setTimeout(sair, 3500);
+  intro.querySelector('.intro-pular').addEventListener('click', sair);
+  intro.addEventListener('click', e => { if (e.target === intro) sair(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') sair(); }, {once:true});
+})();
+
 // Links de contato espalhados pela página
 $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 $$('[data-tel]').forEach(a => { a.href = 'tel:+' + CONTATO.whatsapp; a.textContent = CONTATO.telefone; });
@@ -100,14 +120,15 @@ $$('[data-insta]').forEach(a => { a.href = CONTATO.instagram; a.target = '_blank
 // Cabeçalho e menu
 const topo = $('.topo');
 if (topo) {
-  const marca = () => topo.classList.toggle('rolou', scrollY > 8);
+  const marca = () => topo.classList.toggle('rolou', scrollY > 40);
   addEventListener('scroll', marca, {passive:true}); marca();
   const bt = $('.abre-menu'), menu = $('.menu');
   bt && bt.addEventListener('click', () => {
     const aberto = menu.classList.toggle('aberto');
+    topo.classList.toggle('menu-aberto', aberto);
     bt.setAttribute('aria-expanded', aberto);
   });
-  $$('.menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('aberto'); bt && bt.setAttribute('aria-expanded', false); }));
+  $$('.menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('aberto'); topo.classList.remove('menu-aberto'); bt && bt.setAttribute('aria-expanded', false); }));
 }
 
 // Grade de projetos
@@ -185,5 +206,31 @@ if (form) form.addEventListener('submit', e => {
   if (fd.get('msg')) linhas.push(fd.get('msg'));
   window.open(waLink(linhas.join('\n')), '_blank', 'noopener');
 });
+
+// Camadas do método: a foto brota quando entra na tela
+const camadas = $$('.camada');
+if (camadas.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.25});
+  camadas.forEach(c => io.observe(c));
+} else camadas.forEach(c => c.classList.add('visto'));
+
+// Antes e depois
+const ad = $('.ad');
+if (ad) {
+  const range = $('.ad-range', ad), antes = $('.ad-antes', ad), depois = $('.ad-depois', ad), leg = $('.ad-legenda');
+  const pos = v => ad.style.setProperty('--p', v + '%');
+  range.addEventListener('input', () => pos(range.value));
+  const ALT = {entrada:['terra exposta junto ao portão','canteiro de pedrisco com palmeira junto ao portão'], faixa:['faixa de terra ao longo da cerca viva','faixa coberta com pedrisco ao longo da cerca viva'], garagem:['floreira vazia na garagem','floreira da garagem plantada com agapantos']};
+  $$('.ad-tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('.ad-tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    const k = b.dataset.par;
+    antes.src = `img/antes-${k}.webp`; depois.src = `img/depois-${k}.webp`;
+    antes.alt = 'Antes: ' + ALT[k][0]; depois.alt = 'Depois: ' + ALT[k][1];
+    leg.textContent = b.dataset.legenda;
+    range.value = 50; pos(50);
+  }));
+  // pré-carrega os outros pares
+  ['faixa','garagem'].forEach(k => ['antes','depois'].forEach(t => { const i = new Image(); i.src = `img/${t}-${k}.webp`; }));
+}
 
 const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
