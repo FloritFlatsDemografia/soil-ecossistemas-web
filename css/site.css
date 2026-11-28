@@ -167,7 +167,7 @@ p{margin:0 0 1em;max-width:62ch}
 .ipes-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .ipes-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ipes-in{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;width:min(100% - 2.5rem,var(--wrap))}
-.ipes-num{margin:0 0 1rem;font-size:clamp(6rem,15vw,13rem);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ipe);font-variant-numeric:tabular-nums}
+.ipes .ipes-num{margin:0 0 1rem;font-size:clamp(6rem,15vw,13rem);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ipe);font-variant-numeric:tabular-nums}
 .ipes h2{font-size:clamp(1.7rem,3vw,2.8rem);max-width:20ch;margin-bottom:1rem}
 .ipes p{color:#dfe3d2;max-width:46ch}
 .ipe{width:100%;height:min(82vh,720px);overflow:visible}
@@ -189,7 +189,7 @@ p{margin:0 0 1em;max-width:62ch}
   .ipes{height:240vh}
   .ipes-in{grid-template-columns:1fr;gap:.5rem;align-content:center}
   .ipe{height:40vh;order:-1}
-  .ipes-num{font-size:5.5rem;margin-bottom:.5rem}
+  .ipes .ipes-num{font-size:5.5rem;margin-bottom:.5rem}
   .ipes h2{font-size:1.5rem}.ipes p{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){.ipes{height:auto;--q:1}.ipes-pin{position:relative;height:auto;padding:5rem 0}}
