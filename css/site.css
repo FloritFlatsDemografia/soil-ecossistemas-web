@@ -162,17 +162,117 @@ p{margin:0 0 1em;max-width:62ch}
   @keyframes onda{0%,62%{opacity:0;transform:translateY(-62px) scale(.2)}66%{opacity:.9;transform:translateY(-62px) scale(.3)}100%{opacity:0;transform:translateY(-62px) scale(1.4)}}
 }
 
-/* Chuva de ipês */
-.ipes{position:relative;background:var(--folha);color:var(--calcario);overflow:hidden;padding:clamp(5rem,12vw,9rem) 0}
-.ipes-canvas{position:absolute;inset:0;width:100%;height:100%}
-.ipes-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;pointer-events:none}
-.ipes-in .btn{pointer-events:auto}
-.ipes-num{margin:0;font-size:clamp(7rem,20vw,17rem);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ipe);font-variant-numeric:tabular-nums}
-.ipes h2{font-size:clamp(1.8rem,3.4vw,3rem);max-width:20ch;margin-bottom:1rem}
+/* Chuva de ipês + um ipê que nasce e floresce (scroll) */
+.ipes{position:relative;background:var(--folha);color:var(--calcario);height:280vh;--q:0}
+.ipes-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.ipes-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ipes-in{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;width:min(100% - 2.5rem,var(--wrap))}
+.ipes-num{margin:0 0 1rem;font-size:clamp(6rem,15vw,13rem);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--ipe);font-variant-numeric:tabular-nums}
+.ipes h2{font-size:clamp(1.7rem,3vw,2.8rem);max-width:20ch;margin-bottom:1rem}
 .ipes p{color:#dfe3d2;max-width:46ch}
-@media (max-width:760px){.ipes-in{grid-template-columns:1fr}}
+.ipe{width:100%;height:min(82vh,720px);overflow:visible}
+.ipe [style*="--a"]{--k:clamp(0,calc((var(--q) - var(--a)) / (var(--b) - var(--a))),1)}
+.ipe-graos circle{fill:#c46a45;opacity:.6}
+.ipe-raizes path{fill:none;stroke:#e9d6b8;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k));opacity:.85}
+.ipe-semente{fill:#7a4e2a;--k:clamp(0,calc(var(--q) / .07),1);transform:translateY(calc((1 - var(--k)) * -420px));opacity:clamp(0,calc(var(--q) * 40),1)}
+.ipe-tronco{fill:none;stroke:#7a5236;stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
+.ipe-galhos path{fill:none;stroke:#7a5236;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k))}
+.ipe-galhos path:nth-child(n+6){stroke-width:3.5}
+.ipe-copa .folha{fill:#6f9a3a;transform-origin:0 0;--f:clamp(0,calc((var(--q) - var(--c)) / .08),1);transform:translateY(calc(var(--f) * 90px)) rotate(calc(var(--f) * 80deg)) scale(var(--k));opacity:calc(1 - var(--f))}
+.ipe-copa .folha:nth-child(3n){fill:#557d2b}
+.ipe-copa .flor{transform-origin:0 0;transform:scale(var(--k))}
+.ipe-copa .flor circle{fill:#F2C230}
+.ipe-copa .flor circle:nth-child(2){fill:#FFD84D}
+.ipe-copa .flor circle:nth-child(3){fill:#E9B925}
+.ipe-copa .flor .miolo{fill:#a86f10}
+@media (max-width:860px){
+  .ipes{height:240vh}
+  .ipes-in{grid-template-columns:1fr;gap:.5rem;align-content:center}
+  .ipe{height:40vh;order:-1}
+  .ipes-num{font-size:5.5rem;margin-bottom:.5rem}
+  .ipes h2{font-size:1.5rem}.ipes p{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){.ipes{height:auto;--q:1}.ipes-pin{position:relative;height:auto;padding:5rem 0}}
 
-/* Antes e depois */
+/* Lente do agrônomo (etapa 1) */
+.lente{cursor:crosshair}
+.camada-foto .lente-img{clip-path:circle(0 at var(--lx,50%) var(--ly,50%))!important;transform:none!important;transition:clip-path .35s cubic-bezier(.2,.7,.2,1)!important;z-index:1}
+.lente.ativa .lente-img{clip-path:circle(130px at var(--lx,50%) var(--ly,50%))!important;transition:clip-path .2s ease-out!important}
+.lente.cheia .lente-img{clip-path:circle(150% at var(--lx,50%) var(--ly,50%))!important;transition:clip-path .9s cubic-bezier(.6,0,.2,1)!important}
+.lente-anel{position:absolute;z-index:2;left:var(--lx,50%);top:var(--ly,50%);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:2px solid #F0F1EAcc;box-shadow:0 0 0 1px #0003,0 10px 30px #0005;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;pointer-events:none}
+.lente.ativa .lente-anel{opacity:1;transform:none}
+.lente-info{position:absolute;z-index:3;left:1rem;bottom:1rem;right:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+.lente-bt{font:600 .9rem var(--sans);padding:.65em 1.1em;border-radius:999px;border:0;background:var(--calcario);color:var(--tinta);cursor:pointer;box-shadow:0 4px 14px #0004}
+.lente-bt[aria-pressed="true"]{background:var(--ipe)}
+.lente-legenda{display:grid;grid-template-columns:auto auto;gap:.2rem .6rem;background:#1d2316cc;backdrop-filter:blur(6px);padding:.5rem .8rem;border-radius:12px;font-size:.75rem;color:#e3e7d8;opacity:0;transition:opacity .3s}
+.lente-legenda i{grid-column:1/-1;display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,#8c1616,#d64a20,#f4b028,#c4da40,#48b03e,#0c702e);width:180px}
+.lente-legenda small:last-child{text-align:right}
+.lente.ativa .lente-legenda,.lente.cheia .lente-legenda{opacity:1}
+
+/* Coroamento interativo */
+.coroa-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:clamp(4rem,8vw,6rem)}
+.coroa-txt h3{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1rem}
+.coroa-txt p{color:var(--tinta-2)}
+.coroa-status{font-weight:600;color:var(--terra)!important;font-variant-numeric:tabular-nums}
+.coroa-benef{list-style:none;padding:0;margin:1rem 0 1.4rem}
+.coroa-benef li{padding:.6rem 0 .6rem 2rem;border-top:1px solid #00000018;position:relative;opacity:.25;transform:translateX(-8px);transition:opacity .5s,transform .5s}
+.coroa-benef li::before{content:"";position:absolute;left:0;top:.95rem;width:14px;height:14px;border-radius:50%;border:2px solid var(--terra)}
+.coroa-grid.feito .coroa-benef li{opacity:1;transform:none}
+.coroa-grid.feito .coroa-benef li::before{background:var(--terra)}
+.coroa-grid.feito .coroa-benef li:nth-child(2){transition-delay:.15s}.coroa-grid.feito .coroa-benef li:nth-child(3){transition-delay:.3s}
+.coroa{position:relative;aspect-ratio:1;border-radius:calc(var(--r)*1.4);overflow:hidden;background:var(--papel);touch-action:none;cursor:grab}
+.coroa img,.coroa canvas{position:absolute;inset:0;width:100%;height:100%}
+.coroa img{object-fit:cover}
+@media (max-width:860px){.coroa-grid{grid-template-columns:1fr}}
+
+/* Monte seu jardim */
+.jardim-vivo{margin:0 0 1.6rem;background:linear-gradient(#e8ecdf,#dfe5d1);border-radius:16px;padding:.6rem .6rem .2rem;overflow:hidden}
+.jardim-vivo svg{width:100%;height:auto;display:block}
+.jardim-legenda{margin:.3rem .4rem .5rem;font-family:var(--serif);font-style:italic;color:var(--tinta-2);font-size:1rem;max-width:none;min-height:1.5em}
+.jardim-vivo .im{fill:#c7cdb8;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.jardim-vivo .im .jan,.jardim-vivo .im .placa{fill:#eef0e8}
+.jardim-vivo .im .muro{fill:#b9c0a8}
+.jardim-vivo .im .cerca,.jardim-vivo .im .rua{fill:none;stroke:#a9b196;stroke-width:3}
+.jardim-vivo .im-lote .lotes rect{fill:none;stroke:#b0b89c;stroke-width:2;stroke-dasharray:5 4}
+.jardim-vivo[data-imovel="casa"] .im-casa,.jardim-vivo[data-imovel="cond"] .im-cond,.jardim-vivo[data-imovel="predio"] .im-predio,.jardim-vivo[data-imovel="empresa"] .im-empresa,.jardim-vivo[data-imovel="chacara"] .im-chacara,.jardim-vivo[data-imovel="lote"] .im-lote{opacity:1;transform:none}
+.parcela{transform-box:view-box;transform-origin:240px 256px;transform:scale(var(--esc,.92));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.parcela .terra{fill:#8a3a24}
+.parcela .terra-graos circle{fill:#c46a45}
+.jardim-vivo .l{opacity:0;transition:opacity .4s}
+.jardim-vivo .l.on{opacity:1}
+.l-gramado .grama-base{fill:#6f9a3a;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
+.l-gramado.on .grama-base{clip-path:inset(0 0 0 0)}
+.l-gramado .tufos,.horta .mudas{fill:none;stroke:#4c7424;stroke-width:2;stroke-linecap:round}
+.l-rocagem .listras{stroke:#ffffff30;stroke-width:12}
+.l-outro ellipse{fill:#d8d6cc}
+.l-outro .lanterna{fill:#a9a79c}
+.l-reforma .borda{stroke:#5b3a20;stroke-width:3}
+.l-reforma .c1{fill:#d9342b}.l-reforma .c2{fill:#5b7fd6}.l-reforma .c3{fill:#9a6bc4}
+.l-reforma circle{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.l-reforma.on circle{transform:scale(1)}
+.l-reforma.on circle:nth-child(3n){transition-delay:.1s}.l-reforma.on circle:nth-child(3n+1){transition-delay:.2s}
+.arv{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.l.on .arv{transform:scale(1)}
+.arv .tronco{stroke:#6b4a32;stroke-width:7;stroke-linecap:round}
+.arv .copa{fill:#4f7d2c}.arv .copa2{fill:#6a9a38}
+.l-pomar .frutas circle{fill:#e8462c;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1) .5s}
+.l-pomar.on .frutas circle{transform:scale(1)}
+.horta .canteiro{stroke:#5b2a18;stroke-width:9;stroke-linecap:round}
+.l-manutencao .regador path{fill:#2F3A18}.l-manutencao .regador .bico,.l-manutencao .regador .alca{fill:none;stroke:#2F3A18;stroke-width:4;stroke-linecap:round}
+.l-manutencao .regador{transform-box:fill-box;transform-origin:30% 80%}
+.l-manutencao .pingos circle{fill:#5ab4d6}
+@media (prefers-reduced-motion:no-preference){
+  .l-manutencao.on .regador{animation:rega 2.4s ease-in-out infinite}
+  .l-manutencao.on .pingos circle{animation:pinga 1.2s linear infinite}
+  .l-manutencao.on .pingos circle:nth-child(2){animation-delay:.4s}.l-manutencao.on .pingos circle:nth-child(3){animation-delay:.8s}
+  @keyframes rega{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(14deg)}}
+  @keyframes pinga{from{transform:translateY(-6px);opacity:1}to{transform:translateY(26px);opacity:0}}
+}
+.l-projeto .traco{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 5;opacity:.95}
+.l-projeto{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s cubic-bezier(.6,0,.2,1),opacity .3s!important}
+.l-projeto.on{clip-path:inset(0 0 0 0)}
+
+/* Antes e depois *//* Antes e depois */
 .ad-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .ad-lado .lead{margin:1.2rem 0 2rem}
 .ad-tabs{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
@@ -365,7 +465,10 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 @media (max-width:860px){.guias{grid-template-columns:1fr}}
 
 /* Grama que reage ao mouse, em cima do rodapé */
-.grama{display:block;width:100%;height:90px;margin-bottom:-1px}
+.gramado{position:relative}
+.grama{display:block;width:100%;height:140px;margin-bottom:-1px;cursor:pointer;touch-action:manipulation}
+.gramado-dica{position:absolute;right:clamp(1rem,4vw,3rem);top:.4rem;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--tinta-2);pointer-events:none;transition:opacity .4s}
+.gramado.plantou .gramado-dica{opacity:0}
 
 /* Rodapé: o horizonte mais fundo */
 .rodape{background:var(--h-o);color:#d9d2c3;padding:4rem 0 2rem;font-size:.95rem}

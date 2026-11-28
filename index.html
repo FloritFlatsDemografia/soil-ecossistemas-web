@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
 <link rel="preload" as="image" href="img/slide-bromelias.webp" media="(min-width:701px)">
 <link rel="preload" as="image" href="img/slide-bromelias-m.webp" media="(max-width:700px)">
 <script>try{if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
@@ -153,7 +153,15 @@
   </section>
   <div class="camadas">
     <section class="horizonte camada" aria-labelledby="t-p1">
-    <div class="camada-foto"><img src="img/terreno-4.webp" alt="Vista aérea de uma casa com o terreno sendo preparado para o paisagismo" loading="lazy" width="1080" height="1440"></div>
+    <div class="camada-foto lente">
+      <img src="img/terreno-4.webp" alt="Vista aérea de uma casa com o terreno sendo preparado para o paisagismo" loading="lazy" width="1080" height="1440">
+      <img class="lente-img" src="img/terreno-4-indice.webp" alt="" aria-hidden="true" loading="lazy" width="1080" height="1440">
+      <span class="lente-anel" aria-hidden="true"></span>
+      <div class="lente-info">
+        <button type="button" class="lente-bt" aria-pressed="false">Ver como o agrônomo</button>
+        <span class="lente-legenda"><i></i><small>solo exposto</small><small>vegetação vigorosa</small></span>
+      </div>
+    </div>
     <div class="camada-txt">
       <span class="num" aria-hidden="true">1</span>
       <h3 id="t-p1">Visita e diagnóstico</h3>
@@ -202,7 +210,7 @@
 <section class="destaque" id="destaque" aria-labelledby="t-dest">
   <div class="destaque-pin">
     <div class="destaque-foto">
-      <img src="img/destaque-casa.webp?v=12" srcset="img/destaque-casa-sm.webp?v=12 800w, img/destaque-casa.webp?v=12 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
+      <img src="img/destaque-casa.webp?v=13" srcset="img/destaque-casa-sm.webp?v=13 800w, img/destaque-casa.webp?v=13 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
     </div>
     <div class="wrap destaque-txt"><div class="destaque-caixa">
       <h2 id="t-dest">3.000 m² de jardim, do papel à grama.</h2>
@@ -234,13 +242,47 @@
 <dialog class="ficha" id="ficha"></dialog>
 
 <section class="ipes" id="arvores" aria-labelledby="t-ipes">
-  <canvas class="ipes-canvas" aria-hidden="true"></canvas>
-  <div class="wrap ipes-in">
-    <p class="ipes-num" aria-hidden="true"><span data-conta="260">260</span></p>
-    <div>
-      <h2 id="t-ipes">260 árvores plantadas nas ruas de um loteamento em Londrina.</h2>
-      <p>Ipês branco, amarelo, rosa e roxo, sibipiruna, resedá-gigante, jacarandá-de-minas, alecrim-de-campinas e carobinha. Passe o mouse ou o dedo para fazer vento.</p>
-      <button class="btn btn-claro" type="button" data-abre="arborizacao-loteamento">Ver o projeto</button>
+  <div class="ipes-pin">
+    <canvas class="ipes-canvas" aria-hidden="true"></canvas>
+    <div class="wrap ipes-in">
+      <div class="ipes-txt">
+        <p class="ipes-num" aria-hidden="true"><span data-conta="260">260</span></p>
+        <h2 id="t-ipes">260 árvores plantadas nas ruas de um loteamento em Londrina.</h2>
+        <p>Ipês branco, amarelo, rosa e roxo, sibipiruna, resedá-gigante, jacarandá-de-minas, alecrim-de-campinas e carobinha. Role para ver um ipê nascer e florescer, e passe o mouse ou o dedo para fazer vento.</p>
+        <button class="btn btn-claro" type="button" data-abre="arborizacao-loteamento">Ver o projeto</button>
+      </div>
+      <svg class="ipe" viewBox="0 0 400 620" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-solo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3a24"/><stop offset="1" stop-color="#4a1d12"/></linearGradient>
+          <radialGradient id="g-fade" cx=".5" cy=".2" r=".7"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="m-solo"><rect x="0" y="440" width="400" height="180" fill="url(#g-fade)"/></mask>
+        </defs>
+        <g mask="url(#m-solo)">
+          <path class="ipe-solo" d="M0 478Q100 464 200 472T400 470V620H0Z" fill="url(#g-solo)"/>
+          <g class="ipe-graos"><circle cx="60" cy="500" r="2"/><circle cx="120" cy="540" r="1.6"/><circle cx="300" cy="510" r="2.2"/><circle cx="340" cy="560" r="1.5"/><circle cx="230" cy="590" r="1.8"/><circle cx="90" cy="585" r="1.4"/><circle cx="170" cy="560" r="1.2"/><circle cx="270" cy="565" r="1.4"/></g>
+        </g>
+        <g class="ipe-raizes">
+          <path style="--a:.06;--b:.22" pathLength="1" d="M200 474C198 512 206 545 196 606"/>
+          <path style="--a:.09;--b:.22" pathLength="1" d="M200 486C186 500 166 506 138 526"/>
+          <path style="--a:.11;--b:.24" pathLength="1" d="M201 492C220 506 240 513 270 534"/>
+          <path style="--a:.15;--b:.28" pathLength="1" d="M199 522C180 541 158 550 116 578"/>
+          <path style="--a:.17;--b:.3" pathLength="1" d="M200 532C222 549 246 558 288 588"/>
+          <path style="--a:.2;--b:.3" pathLength="1" d="M166 512C156 528 146 534 128 546"/>
+          <path style="--a:.21;--b:.31" pathLength="1" d="M242 518C254 532 262 540 280 548"/>
+        </g>
+        <ellipse class="ipe-semente" cx="200" cy="468" rx="7" ry="4.5"/>
+        <path class="ipe-tronco" style="--a:.2;--b:.44" pathLength="1" d="M200 472C202 420 194 382 198 334C201 302 196 280 200 250"/>
+        <g class="ipe-galhos">
+          <path style="--a:.34;--b:.5" pathLength="1" d="M199 342C175 318 150 302 114 292"/>
+          <path style="--a:.36;--b:.52" pathLength="1" d="M199 322C225 302 250 288 292 282"/>
+          <path style="--a:.4;--b:.55" pathLength="1" d="M200 286C185 258 170 236 148 210"/>
+          <path style="--a:.42;--b:.57" pathLength="1" d="M200 280C220 252 240 232 264 206"/>
+          <path style="--a:.44;--b:.6" pathLength="1" d="M200 256C198 226 202 200 200 166"/>
+          <path style="--a:.46;--b:.6" pathLength="1" d="M146 300C126 286 106 272 84 258"/>
+          <path style="--a:.47;--b:.62" pathLength="1" d="M262 288C284 274 304 262 322 246"/>
+        </g>
+        <g class="ipe-copa"></g>
+      </svg>
     </div>
   </div>
 </section>
@@ -280,6 +322,23 @@
       </ul>
     </div>
     <figure class="manut-foto"><img src="img/manut-centro-1.webp" alt="Jardim com gramado e arbustos podados em residência no centro de Londrina" loading="lazy" width="1200" height="1200"><figcaption>Residência na região central, 10 anos de manutenção</figcaption></figure>
+  </div>
+  <div class="wrap coroa-grid">
+    <div class="coroa-txt">
+      <h3>Experimente fazer um coroamento</h3>
+      <p>Coroamento é limpar o círculo em volta da árvore ou da muda, tirando mato e grama. Passe o mouse ou o dedo sobre o mato para limpar.</p>
+      <p class="coroa-status" aria-live="polite">Mato no círculo: 100%</p>
+      <ul class="coroa-benef">
+        <li>A planta não divide água, luz e nutrientes com o mato.</li>
+        <li>A roçadeira não encosta no tronco e não fere a casca.</li>
+        <li>O adubo vai direto para a raiz, como os grânulos brancos da foto.</li>
+      </ul>
+      <button type="button" class="btn btn-linha coroa-reset">Deixar o mato voltar</button>
+    </div>
+    <div class="coroa" aria-label="Foto de um coroamento com terra roxa e adubo em volta de uma palmeira, coberta por mato desenhado que pode ser limpo" role="img">
+      <img src="img/coroa-base.webp" alt="" width="1000" height="1000" loading="lazy">
+      <canvas class="coroa-mato" aria-hidden="true"></canvas>
+    </div>
   </div>
 </section>
 
@@ -337,17 +396,40 @@
       </ul>
     </div>
     <form class="orc" id="form-orc">
+      <div class="jardim-vivo" aria-hidden="true">
+        <svg viewBox="0 0 480 270">
+          <g class="im im-casa"><path d="M150 120V70l60-38 60 38v50z"/><rect x="196" y="88" width="28" height="32" class="jan"/><rect x="160" y="82" width="22" height="18" class="jan"/><rect x="238" y="82" width="22" height="18" class="jan"/></g>
+          <g class="im im-cond"><path d="M40 122V96h400v26z" class="muro"/><path d="M170 100V64l50-30 50 30v36z"/><rect x="208" y="70" width="24" height="30" class="jan"/></g>
+          <g class="im im-predio"><rect x="170" y="10" width="120" height="112"/><g class="jan"><rect x="186" y="24" width="18" height="14"/><rect x="221" y="24" width="18" height="14"/><rect x="256" y="24" width="18" height="14"/><rect x="186" y="52" width="18" height="14"/><rect x="221" y="52" width="18" height="14"/><rect x="256" y="52" width="18" height="14"/><rect x="186" y="80" width="18" height="14"/><rect x="221" y="80" width="18" height="14"/><rect x="256" y="80" width="18" height="14"/></g></g>
+          <g class="im im-empresa"><rect x="120" y="54" width="220" height="68"/><rect x="190" y="36" width="80" height="20" class="placa"/><g class="jan"><rect x="136" y="72" width="40" height="22"/><rect x="284" y="72" width="40" height="22"/><rect x="210" y="84" width="40" height="38"/></g></g>
+          <g class="im im-chacara"><path d="M0 122Q80 60 170 100T340 86 480 110V122z"/><path d="M60 122V100M90 122V100M120 122V100M50 106h80" class="cerca"/></g>
+          <g class="im im-lote"><g class="lotes"><rect x="30" y="70" width="80" height="44"/><rect x="120" y="70" width="80" height="44"/><rect x="280" y="70" width="80" height="44"/><rect x="370" y="70" width="80" height="44"/></g><path d="M210 60V122M270 60V122" class="rua"/></g>
+          <g class="parcela">
+            <rect class="terra" x="40" y="124" width="400" height="132" rx="18"/>
+            <g class="terra-graos"><circle cx="80" cy="150" r="2"/><circle cx="140" cy="210" r="1.6"/><circle cx="220" cy="170" r="2"/><circle cx="300" cy="230" r="1.6"/><circle cx="380" cy="160" r="2"/><circle cx="410" cy="220" r="1.4"/><circle cx="100" cy="240" r="1.6"/><circle cx="260" cy="140" r="1.4"/></g>
+            <g class="l l-gramado"><rect x="40" y="124" width="400" height="132" rx="18" class="grama-base"/><path class="tufos" d="M70 150l3-8 3 8M120 190l3-8 3 8M180 230l3-8 3 8M250 160l3-8 3 8M320 210l3-8 3 8M390 150l3-8 3 8M400 238l3-8 3 8M140 140l3-8 3 8"/></g>
+            <g class="l l-rocagem"><path d="M40 146h400M40 174h400M40 202h400M40 230h400" class="listras"/></g>
+            <g class="l l-outro"><ellipse cx="120" cy="246" rx="16" ry="7"/><ellipse cx="160" cy="226" rx="15" ry="7"/><ellipse cx="200" cy="208" rx="14" ry="6.5"/><ellipse cx="240" cy="192" rx="13" ry="6"/><path class="lanterna" d="M268 196v-22h12v22zM262 174h24l-12-10z"/></g>
+            <g class="l l-reforma"><g class="cant"><path d="M60 250h360" class="borda"/><circle cx="80" cy="244" r="6" class="c1"/><circle cx="110" cy="240" r="5" class="c2"/><circle cx="140" cy="246" r="6" class="c3"/><circle cx="170" cy="241" r="5" class="c1"/><circle cx="310" cy="244" r="6" class="c2"/><circle cx="340" cy="240" r="5" class="c3"/><circle cx="370" cy="246" r="6" class="c1"/><circle cx="400" cy="241" r="5" class="c2"/></g></g>
+            <g class="l l-arvores"><g class="arv a1"><path d="M90 232v-46" class="tronco"/><circle cx="90" cy="168" r="30" class="copa"/><circle cx="72" cy="182" r="18" class="copa"/><circle cx="108" cy="182" r="18" class="copa"/></g><g class="arv a2"><path d="M410 222v-40" class="tronco"/><circle cx="410" cy="168" r="24" class="copa2"/><circle cx="396" cy="180" r="14" class="copa2"/></g></g>
+            <g class="l l-pomar"><g class="arv a3"><path d="M330 236v-40" class="tronco"/><circle cx="330" cy="180" r="26" class="copa"/><g class="frutas"><circle cx="318" cy="172" r="4"/><circle cx="340" cy="168" r="4"/><circle cx="330" cy="188" r="4"/><circle cx="346" cy="186" r="4"/><circle cx="314" cy="190" r="4"/></g></g><g class="horta"><path d="M170 150h70M170 166h70M170 182h70" class="canteiro"/><path d="M176 150l3-7 3 7M196 150l3-7 3 7M216 150l3-7 3 7M186 166l3-7 3 7M206 166l3-7 3 7M226 166l3-7 3 7M176 182l3-7 3 7M196 182l3-7 3 7M216 182l3-7 3 7" class="mudas"/></g></g>
+            <g class="l l-manutencao"><g class="regador"><path d="M372 132h36v22h-36z"/><path d="M408 138l20-10" class="bico"/><path d="M380 132q8-14 20 0" class="alca"/><g class="pingos"><circle cx="430" cy="140" r="2"/><circle cx="436" cy="150" r="2"/><circle cx="426" cy="156" r="2"/></g></g></g>
+            <g class="l l-projeto"><rect x="52" y="134" width="376" height="112" rx="12" class="traco"/><path d="M52 262h376M52 256v12M428 256v12" class="traco"/><circle cx="90" cy="168" r="34" class="traco"/><path d="M160 140v100" class="traco"/></g>
+          </g>
+        </svg>
+        <p class="jardim-legenda">Escolha abaixo e veja o seu jardim tomar forma.</p>
+      </div>
       <fieldset>
         <legend>Do que você precisa?</legend>
         <div class="chips">
-          <label><input type="checkbox" name="servico" value="Projeto de jardim"><span>Projeto de jardim</span></label>
-          <label><input type="checkbox" name="servico" value="Reforma do jardim"><span>Reforma do jardim</span></label>
-          <label><input type="checkbox" name="servico" value="Manutenção"><span>Manutenção</span></label>
-          <label><input type="checkbox" name="servico" value="Pomar ou horta"><span>Pomar ou horta</span></label>
-          <label><input type="checkbox" name="servico" value="Árvores"><span>Árvores</span></label>
-          <label><input type="checkbox" name="servico" value="Gramado"><span>Gramado</span></label>
-          <label><input type="checkbox" name="servico" value="Roçagem"><span>Roçagem</span></label>
-          <label><input type="checkbox" name="servico" value="Outro serviço"><span>Outro</span></label>
+          <label><input type="checkbox" name="servico" value="Projeto de jardim" data-l="projeto"><span>Projeto de jardim</span></label>
+          <label><input type="checkbox" name="servico" value="Reforma do jardim" data-l="reforma"><span>Reforma do jardim</span></label>
+          <label><input type="checkbox" name="servico" value="Manutenção" data-l="manutencao"><span>Manutenção</span></label>
+          <label><input type="checkbox" name="servico" value="Pomar ou horta" data-l="pomar"><span>Pomar ou horta</span></label>
+          <label><input type="checkbox" name="servico" value="Árvores" data-l="arvores"><span>Árvores</span></label>
+          <label><input type="checkbox" name="servico" value="Gramado" data-l="gramado"><span>Gramado</span></label>
+          <label><input type="checkbox" name="servico" value="Roçagem" data-l="rocagem"><span>Roçagem</span></label>
+          <label><input type="checkbox" name="servico" value="Outro serviço" data-l="outro"><span>Outro</span></label>
         </div>
       </fieldset>
       <div class="campos">
@@ -392,7 +474,7 @@
 
 </main>
 
-<canvas class="grama" aria-hidden="true"></canvas>
+<div class="gramado"><canvas class="grama" aria-hidden="true"></canvas><span class="gramado-dica">Clique ou toque na grama para plantar</span></div>
 <footer class="rodape">
   <div class="wrap">
     <div>
@@ -423,6 +505,6 @@
 
 <a class="wa" data-wa="Olá, Leonardo! Vim pelo site da Soil Ecossistemas." href="#orcamento" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
-<script src="js/site.js?v=12"></script>
+<script src="js/site.js?v=13"></script>
 </body>
 </html>

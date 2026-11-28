@@ -252,6 +252,7 @@ if (ad) {
 
 /* ================== Animações ================== */
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.__florada = calmo ? 1 : 0;
 const naTela = (el, cb, opt) => { const io = new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting, e)), opt || {}); io.observe(el); return io; };
 
 // Hero: fotos que se revezam
@@ -316,45 +317,165 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
 // Chuva de ipês: contador + flores caindo, o mouse faz vento
 (() => {
   const sec = $('.ipes'); if (!sec) return;
-  const num = $('[data-conta]', sec);
-  if (num) naTela(num, (v) => {
-    if (!v || num.dataset.feito) return; num.dataset.feito = 1;
-    if (calmo) return; const alvo = +num.dataset.conta, t0 = performance.now();
-    const passo = t => { const k = Math.min(1, (t - t0) / 1800); num.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
-    requestAnimationFrame(passo);
-  }, {threshold:.6});
   if (calmo) return;
   const cv = $('.ipes-canvas', sec), ctx = cv.getContext('2d');
   const CORES = ['#E9B925', '#F2C94C', '#E48AB0', '#D46A9C', '#9B6BC4', '#7E57B0', '#F5F2EA'];
   let W, H, dpr, flores = [], rodando = false, vento = 0, mx = -999, my = -999, mvx = 0;
   const nova = (topo) => ({ x: Math.random() * W, y: topo ? -20 - Math.random() * H * .3 : Math.random() * H, r: 5 + Math.random() * 7, c: CORES[Math.random() * CORES.length | 0], a: Math.random() * 6.28, va: (Math.random() - .5) * .04, vy: .4 + Math.random() * .7, vx: 0, f: Math.random() * 6.28, flor: Math.random() < .45 });
-  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.round(Math.min(110, W / 12)); while (flores.length < n) flores.push(nova(false)); flores.length = n; };
+  const pin = $('.ipes-pin', sec);
+  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = pin.clientWidth; H = pin.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.round(Math.min(110, W / 12)); while (flores.length < n) flores.push(nova(false)); flores.length = n; };
   const petala = (r) => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(r * .55, -r * .3, r * .5, -r, 0, -r * 1.15); ctx.bezierCurveTo(-r * .5, -r, -r * .55, -r * .3, 0, 0); ctx.fill(); };
   const desenha = () => {
     ctx.clearRect(0, 0, W, H); vento *= .96; mvx *= .9;
+    if ((window.__florada ?? 1) <= 0.001) { if (rodando) requestAnimationFrame(desenha); return; }
     for (const p of flores) {
       p.f += .03; const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < 22000) { const k = 1 - d2 / 22000; p.vx += mvx * .06 * k + (dx > 0 ? 1 : -1) * .25 * k; p.vy += (dy > 0 ? .15 : -.1) * k; }
       p.vx = p.vx * .97 + Math.sin(p.f) * .05 + vento * .02; p.vy = Math.min(2.2, p.vy * .99 + .01);
       p.x += p.vx; p.y += p.vy; p.a += p.va + p.vx * .01;
       if (p.y > H + 20 || p.x < -40 || p.x > W + 40) Object.assign(p, nova(true));
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = .92;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = .92 * (window.__florada ?? 1);
       if (p.flor) { for (let i = 0; i < 5; i++) { ctx.rotate(1.2566); petala(p.r * .75); } ctx.fillStyle = '#5b3d12'; ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(0, 0, p.r * .16, 0, 6.28); ctx.fill(); }
       else { ctx.scale(1, .7 + Math.sin(p.f * 2) * .3); petala(p.r); }
       ctx.restore();
     }
     if (rodando) requestAnimationFrame(desenha);
   };
-  sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(), nx = e.clientX - r.left; mvx = nx - (mx < -900 ? nx : mx); mx = nx; my = e.clientY - r.top; vento += mvx * .05; });
-  sec.addEventListener('pointerleave', () => { mx = my = -999; });
+  pin.addEventListener('pointermove', e => { const r = pin.getBoundingClientRect(), nx = e.clientX - r.left; mvx = nx - (mx < -900 ? nx : mx); mx = nx; my = e.clientY - r.top; vento += mvx * .05; });
+  pin.addEventListener('pointerleave', () => { mx = my = -999; });
   addEventListener('resize', () => { if (W) medir(); });
   naTela(sec, v => { if (v && !rodando) { if (!W) medir(); rodando = true; requestAnimationFrame(desenha); } else if (!v) rodando = false; });
 })();
 
-// Grama: cada folha se afasta do mouse (ou do dedo)
+
+// Ipê: semente, raiz, tronco, folhas e flores conforme o scroll
+(() => {
+  const sec = $('.ipes'); if (!sec) return;
+  const copa = $('.ipe-copa', sec), num = $('[data-conta]', sec), NS = 'http://www.w3.org/2000/svg';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pontos = [];
+  for (let i = 0; i < 70; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()); pontos.push([200 + Math.cos(t) * r * 150, 222 + Math.sin(t) * r * 96]); }
+  pontos.sort((a, b) => Math.hypot(a[0] - 200, a[1] - 250) - Math.hypot(b[0] - 200, b[1] - 250));
+  let html = '';
+  pontos.forEach(([x, y], i) => {
+    const o = i / pontos.length;
+    for (let k = 0; k < 2; k++) {
+      const a = .5 + o * .16 + rnd() * .04, ang = (rnd() * 360) | 0;
+      html += `<g transform="translate(${(x + (rnd() - .5) * 14).toFixed(1)} ${(y + (rnd() - .5) * 10).toFixed(1)}) rotate(${ang})"><ellipse class="folha" style="--a:${a.toFixed(3)};--b:${(a + .06).toFixed(3)};--c:${(.83 + rnd() * .1).toFixed(3)}" cx="9" cy="0" rx="9" ry="3.6"/></g>`;
+    }
+  });
+  pontos.forEach(([x, y], i) => {
+    if (i % 4 === 3) return;
+    const a = .74 + (i / pontos.length) * .14 + rnd() * .03, s = (.8 + rnd() * .5).toFixed(2);
+    html += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><g class="flor" style="--a:${a.toFixed(3)};--b:${(a + .05).toFixed(3)}"><circle cx="-4" cy="-2" r="6"/><circle cx="4" cy="-3" r="6"/><circle cx="0" cy="4" r="6"/><circle class="miolo" cx="0" cy="0" r="1.8"/></g></g>`;
+  });
+  copa.innerHTML = html;
+  const fixo = calmo;
+  const upd = () => {
+    const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
+    let q = fixo ? 1 : Math.min(1, Math.max(0, -r.top / (total * .82)));
+    sec.style.setProperty('--q', q.toFixed(4));
+    if (num) num.textContent = Math.round(260 * Math.min(1, Math.max(0, (q - .04) / .84)));
+    window.__florada = Math.min(1, Math.max(0, (q - .86) / .12));
+  };
+  let pend = false;
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; upd(); }); } }, {passive:true});
+  addEventListener('resize', upd); upd();
+})();
+
+// Lente do agrônomo: índice de vegetação calculado a partir da foto
+(() => {
+  const L = $('.lente'); if (!L) return;
+  const bt = $('.lente-bt', L);
+  const pos = e => { const r = L.getBoundingClientRect(); L.style.setProperty('--lx', (e.clientX - r.left) + 'px'); L.style.setProperty('--ly', (e.clientY - r.top) + 'px'); };
+  L.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || L.classList.contains('cheia')) return; pos(e); L.classList.add('ativa'); });
+  L.addEventListener('pointerleave', () => L.classList.remove('ativa'));
+  bt.addEventListener('click', e => {
+    e.stopPropagation(); const on = !L.classList.contains('cheia');
+    if (on) { const r = L.getBoundingClientRect(), b = bt.getBoundingClientRect(); L.style.setProperty('--lx', (b.left - r.left + b.width / 2) + 'px'); L.style.setProperty('--ly', (b.top - r.top) + 'px'); L.classList.remove('ativa'); }
+    L.classList.toggle('cheia', on); bt.setAttribute('aria-pressed', on); bt.textContent = on ? 'Ver a foto normal' : 'Ver como o agrônomo';
+  });
+})();
+
+// Coroamento: limpar o mato com o mouse ou o dedo
+(() => {
+  const box = $('.coroa'); if (!box) return;
+  const grid = $('.coroa-grid'), cv = $('.coroa-mato', box), ctx = cv.getContext('2d'), status = $('.coroa-status'), reset = $('.coroa-reset');
+  const CX = .555, CY = .625, RX = .40, RY = .285, dentro = (x, y) => ((x - CX) / RX) ** 2 + ((y - CY) / RY) ** 2 <= 1 && !(x > .405 && x < .665 && y < .66);
+  let S, dpr, total = 0, feito = false, ultimo = null, seed = 3;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const VERDES = ['#4f7f2a', '#5f9234', '#3e6a22', '#78a842', '#6b8f2e'];
+  const mato = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); S = box.clientWidth; cv.width = cv.height = S * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, S, S); seed = 3; feito = false; grid.classList.remove('feito');
+    const n = 1500;
+    for (let i = 0; i < n; i++) {
+      const x = rnd(), y = rnd(); if (!dentro(x, y)) continue;
+      const px = x * S, py = y * S, tipo = rnd(), cor = VERDES[(rnd() * VERDES.length) | 0], esc = S / 600;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(rnd() * 6.28); ctx.fillStyle = cor; ctx.strokeStyle = cor;
+      if (tipo < .55) { ctx.lineWidth = 1.6 * esc; ctx.lineCap = 'round'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(0, 0); const a = (rnd() - .5) * 1.6, l = (10 + rnd() * 14) * esc; ctx.quadraticCurveTo(Math.sin(a) * l * .5, -l * .6, Math.sin(a) * l, -l); ctx.stroke(); } }
+      else if (tipo < .8) { for (let k = 0; k < 3; k++) { ctx.rotate(2.094); ctx.beginPath(); ctx.arc(0, -5 * esc, 4.6 * esc, 0, 6.28); ctx.fill(); } }
+      else if (tipo < .96) { for (let k = 0; k < 7; k++) { ctx.rotate(.9); ctx.beginPath(); ctx.ellipse(0, -9 * esc, 3 * esc, 9 * esc, 0, 0, 6.28); ctx.fill(); } }
+      else { ctx.fillStyle = '#f2cf3a'; ctx.beginPath(); ctx.arc(0, 0, 3.4 * esc, 0, 6.28); ctx.fill(); }
+      ctx.restore();
+    }
+    total = conta(); atualiza();
+  };
+  const conta = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data, w = cv.width; let c = 0; for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) { const px = ((x + .5) / 48 * w) | 0, py = ((y + .5) / 48 * w) | 0; if (d[(py * w + px) * 4 + 3] > 40) c++; } return c; };
+  const atualiza = () => {
+    const resta = total ? Math.round(conta() / total * 100) : 0;
+    status.textContent = feito ? 'Coroamento feito. Agora a planta respira.' : `Mato no círculo: ${resta}%`;
+    if (!feito && resta <= 22) { feito = true; grid.classList.add('feito'); cv.style.transition = 'opacity .8s'; cv.style.opacity = 0; status.textContent = 'Coroamento feito. Agora a planta respira.'; }
+  };
+  const limpa = (x, y) => {
+    ctx.globalCompositeOperation = 'destination-out'; const r = S * .055;
+    const g = ctx.createRadialGradient(x, y, r * .3, x, y, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    const pts = ultimo ? Math.max(1, Math.ceil(Math.hypot(x - ultimo[0], y - ultimo[1]) / (r * .4))) : 1;
+    for (let i = 1; i <= pts; i++) { const ix = ultimo ? ultimo[0] + (x - ultimo[0]) * i / pts : x, iy = ultimo ? ultimo[1] + (y - ultimo[1]) * i / pts : y; ctx.save(); ctx.translate(ix - x, iy - y); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill(); ctx.restore(); }
+    ultimo = [x, y];
+  };
+  let tick = 0;
+  const mover = e => {
+    if (feito) return; if (e.pointerType !== 'mouse' && !e.pressure && e.type === 'pointermove' && e.buttons === 0) return;
+    const r = box.getBoundingClientRect(); limpa(e.clientX - r.left, e.clientY - r.top);
+    const now = performance.now(); if (now - tick > 250) { tick = now; atualiza(); }
+  };
+  box.addEventListener('pointermove', mover);
+  box.addEventListener('pointerdown', e => { ultimo = null; box.setPointerCapture && box.setPointerCapture(e.pointerId); mover(e); });
+  box.addEventListener('pointerleave', () => { ultimo = null; atualiza(); });
+  box.addEventListener('pointerup', () => { ultimo = null; atualiza(); });
+  reset.addEventListener('click', () => { cv.style.transition = 'none'; cv.style.opacity = 1; mato(); });
+  naTela(box, v => { if (v && !S) mato(); }, {rootMargin:'200px'});
+  addEventListener('resize', () => { if (S && Math.abs(box.clientWidth - S) > 4) mato(); });
+})();
+
+// Monte seu jardim: o desenho acompanha o formulário
+(() => {
+  const form = $('#form-orc'), jv = $('.jardim-vivo'); if (!form || !jv) return;
+  const leg = $('.jardim-legenda', jv);
+  const IM = {'Casa':'casa','Casa em condomínio':'cond','Prédio ou condomínio':'predio','Empresa':'empresa','Chácara ou terreno':'chacara','Loteamento':'lote'};
+  const ESC = {'até 20 m²':.62,'20 a 100 m²':.76,'100 a 500 m²':.9,'mais de 500 m²':1,'não sei':.84};
+  const NOMES = {projeto:'projeto', reforma:'reforma dos canteiros', manutencao:'manutenção', pomar:'pomar e horta', arvores:'árvores', gramado:'gramado', rocagem:'roçagem', outro:'caminho de pedras'};
+  const upd = () => {
+    const marc = $$('input[data-l]', form).filter(i => i.checked).map(i => i.dataset.l);
+    $$('.l', jv).forEach(g => g.classList.toggle('on', marc.some(k => g.classList.contains('l-' + k))));
+    const im = form.elements.imovel.value, ar = form.elements.area.value;
+    jv.dataset.imovel = IM[im] || '';
+    jv.style.setProperty('--esc', ESC[ar] || .92);
+    const partes = marc.map(k => NOMES[k]);
+    leg.textContent = partes.length || im || ar
+      ? 'Seu jardim' + (im ? ` (${im.toLowerCase()})` : '') + (partes.length ? ': ' + partes.join(', ') : '') + (ar ? `, ${ar}` : '') + '.'
+      : 'Escolha abaixo e veja o seu jardim tomar forma.';
+  };
+  form.addEventListener('change', upd); upd();
+})();
+
+// Grama: cada folha se afasta do mouse (ou do dedo); clique para plantar
 (() => {
   const cv = $('.grama'); if (!cv) return;
   const ctx = cv.getContext('2d'); let W, H, dpr, laminas = [], rodando = false, mx = -999, t = 0;
+  const flores = [], TIPOS = ['agapanto', 'lavanda', 'bromelia', 'costela']; let prox = 0;
   const VERDES = ['#4E7A2A', '#5E8C33', '#3F6A24', '#6F9C3E', '#7FAE47', '#355C1F'];
   const medir = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -372,11 +493,49 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
       const cx = l.x + Math.sin(ang * .5) * l.h * .5, cy = H - l.h * .55;
       ctx.fillStyle = l.c; ctx.beginPath(); ctx.moveTo(l.x - l.w / 2, H); ctx.quadraticCurveTo(cx - l.w * .3, cy, tx, ty); ctx.quadraticCurveTo(cx + l.w * .3, cy, l.x + l.w / 2, H); ctx.fill();
     }
+    for (const f of flores) {
+      const g = Math.min(1, (performance.now() - f.t0) / 900), e = 1 - Math.pow(1 - g, 3), bo = g < 1 ? Math.sin(g * Math.PI) * .08 : 0;
+      const sw = Math.sin(t * 1.4 + f.x * .01) * .04;
+      ctx.save(); ctx.translate(f.x, H); ctx.rotate(sw); ctx.scale(f.s * (e + bo), f.s * (e + bo));
+      if (f.tipo === 'agapanto') {
+        ctx.strokeStyle = '#4d7a2a'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(4, -50, 0, -100); ctx.stroke();
+        for (let k = 0; k < 18; k++) { const a = k / 18 * 6.28, rr = 12 + (k % 3) * 3; const x = Math.cos(a) * rr, y = -100 + Math.sin(a) * rr * .8;
+          ctx.strokeStyle = '#6b8f3a'; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -100); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = k % 2 ? '#5b7fd6' : '#7c9be6'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.28); ctx.fill(); }
+        ctx.fillStyle = '#3f6a24'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 8, -14, 3, 16, s * .5, 0, 6.28); ctx.fill(); }
+      } else if (f.tipo === 'lavanda') {
+        for (const [dx, h, r] of [[-7, 70, -.15], [0, 84, 0], [7, 74, .15]]) {
+          ctx.save(); ctx.rotate(r); ctx.strokeStyle = '#7a8f5a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(dx * .3, 0); ctx.lineTo(dx, -h); ctx.stroke();
+          for (let k = 0; k < 8; k++) { ctx.fillStyle = k % 2 ? '#8e6cc8' : '#a585d8'; ctx.beginPath(); ctx.ellipse(dx + (k % 2 ? 2 : -2), -h + k * 4, 2.6, 3.4, 0, 0, 6.28); ctx.fill(); }
+          ctx.restore(); }
+      } else if (f.tipo === 'bromelia') {
+        for (let k = 0; k < 9; k++) { const a = -Math.PI / 2 + (k - 4) * .32; ctx.save(); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = k % 2 ? '#4f7d2c' : '#5f9234'; ctx.beginPath(); ctx.moveTo(-4, 0); ctx.quadraticCurveTo(-3, -30, 0, -46); ctx.quadraticCurveTo(3, -30, 4, 0); ctx.fill(); ctx.restore(); }
+        for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * .45; ctx.save(); ctx.translate(0, -22); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = '#e0283a'; ctx.beginPath(); ctx.moveTo(-3.5, 0); ctx.lineTo(0, -22); ctx.lineTo(3.5, 0); ctx.fill(); ctx.restore(); }
+        ctx.fillStyle = '#f2c230'; ctx.beginPath(); ctx.arc(0, -22, 3, 0, 6.28); ctx.fill();
+      } else {
+        ctx.strokeStyle = '#3f6a24'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-6, -40, 6, -62); ctx.stroke();
+        ctx.save(); ctx.translate(6, -62); ctx.rotate(-.35); ctx.fillStyle = '#2f6b2a';
+        ctx.beginPath(); ctx.moveTo(0, 8); ctx.bezierCurveTo(-34, 2, -40, -38, -6, -46); ctx.bezierCurveTo(0, -40, 0, -40, 6, -46); ctx.bezierCurveTo(40, -38, 34, 2, 0, 8); ctx.fill();
+        ctx.strokeStyle = '#d9e4c8'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        for (const [x1, y1, x2, y2] of [[-30, -20, -12, -16], [-26, -4, -10, -6], [-20, -36, -8, -28], [30, -20, 12, -16], [26, -4, 10, -6], [20, -36, 8, -28]]) { ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+        ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = '#4d8a3a'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, -40); ctx.stroke(); ctx.restore();
+      }
+      ctx.restore();
+    }
+
     if (rodando) requestAnimationFrame(desenha);
   };
   const mover = e => { const r = cv.getBoundingClientRect(); if (e.clientY < r.top - 40 || e.clientY > r.bottom + 10) { mx = -999; return; } mx = e.clientX - r.left; };
   addEventListener('pointermove', mover, {passive:true});
   cv.addEventListener('pointerleave', () => { mx = -999; });
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect();
+    flores.push({ x: e.clientX - r.left, tipo: TIPOS[prox++ % TIPOS.length], s: .8 + Math.random() * .35, t0: performance.now() });
+    if (flores.length > 30) flores.shift();
+    flores.sort((a, b) => a.s - b.s);
+    cv.parentElement.classList.add('plantou');
+    if (!rodando) desenha();
+  });
   addEventListener('resize', () => { if (W) { medir(); if (!rodando) desenha(); } });
   naTela(cv, v => { if (v && !rodando) { if (!W) medir(); rodando = true; requestAnimationFrame(desenha); } else if (!v) rodando = false; });
 })();
