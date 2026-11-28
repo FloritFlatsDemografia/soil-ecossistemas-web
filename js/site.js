@@ -140,6 +140,7 @@ if (grade) {
         <div class="foto">
           <img src="img/${p.fotos[0]}${p.grande ? '' : '-sm'}.webp" alt="${p.titulo}" loading="lazy" decoding="async" width="${p.grande?1200:600}" height="${p.grande?1200:600}">
           <span class="n">${p.fotos.length} fotos</span>
+          ${p.plantas.length ? `<span class="etiqueta" aria-hidden="true"><b>Composição</b>${p.plantas.slice(0,3).map(x => x[0]).join(', ')}${p.plantas.length > 3 ? ` e mais ${p.plantas.length - 3}` : ''}</span>` : ''}
         </div>
         <figcaption><h3>${p.titulo}</h3><span>${CATS[p.cat]}</span></figcaption>
       </figure>
@@ -247,5 +248,128 @@ if (ad) {
   // pré-carrega os outros pares
   ['faixa','garagem'].forEach(k => ['antes','depois'].forEach(t => { const i = new Image(); i.src = `img/${t}-${k}.webp`; }));
 }
+
+
+/* ================== Animações ================== */
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const naTela = (el, cb, opt) => { const io = new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting, e)), opt || {}); io.observe(el); return io; };
+
+// Hero: fotos que se revezam
+(() => {
+  const hero = $('.hero'); if (!hero) return;
+  const slides = $$('.slide', hero), barras = $$('.slide-barras button', hero), leg = $('.slide-legenda', hero), grupo = $('.slide-barras', hero);
+  if (slides.length < 2) return;
+  const DUR = 6500; let atual = 0, timer = null, visivel = true;
+  const vai = n => {
+    slides[atual].classList.remove('ativo'); barras[atual].removeAttribute('aria-current');
+    barras.forEach((b, i) => b.classList.toggle('visto', i < n));
+    atual = (n + slides.length) % slides.length;
+    if (atual === 0) barras.forEach(b => b.classList.remove('visto'));
+    const s = slides[atual]; s.classList.add('ativo');
+    const img = $('img', s); img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+    const b = barras[atual]; b.setAttribute('aria-current', 'true'); const sp = $('span', b); sp.style.display = 'none'; void sp.offsetWidth; sp.style.display = '';
+    leg.textContent = s.dataset.legenda;
+    agenda();
+  };
+  const agenda = () => { clearTimeout(timer); if (!calmo && visivel && !document.hidden) timer = setTimeout(() => vai(atual + 1), DUR); };
+  grupo.style.setProperty('--dur', DUR + 'ms');
+  barras.forEach((b, i) => b.addEventListener('click', () => vai(i)));
+  document.addEventListener('visibilitychange', agenda);
+  naTela(hero, v => { visivel = v; grupo.classList.toggle('pausado', !v); agenda(); });
+  // espera a intro terminar para começar a contar
+  const comeca = () => agenda();
+  if (document.documentElement.classList.contains('com-intro')) { grupo.classList.add('pausado'); const t = setInterval(() => { if (!document.documentElement.classList.contains('com-intro')) { clearInterval(t); grupo.classList.remove('pausado'); vai(0); } }, 200); }
+  else comeca();
+  // parallax leve com o mouse
+  if (!calmo && matchMedia('(hover:hover)').matches) {
+    const sl = $('.slides', hero);
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); sl.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * -16 + 'px'); sl.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * -10 + 'px'); });
+    hero.addEventListener('pointerleave', () => { sl.style.setProperty('--mx', '0px'); sl.style.setProperty('--my', '0px'); });
+  }
+})();
+
+// Raiz: cresce conforme o scroll atravessa as camadas; folhas de costela no "Quem cuida"
+(() => {
+  const cam = $('.camadas'), sobre = $('.sobre'); let pend = false;
+  const upd = () => {
+    pend = false;
+    if (cam) { const r = cam.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .65 - r.top) / r.height)); cam.style.setProperty('--r', p.toFixed(4)); }
+    if (sobre) { const r = sobre.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) sobre.style.setProperty('--s', (r.top - innerHeight / 2).toFixed(0)); }
+  };
+  if (calmo) { cam && cam.style.setProperty('--r', 1); return; }
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(upd); } }, {passive:true});
+  addEventListener('resize', upd); upd();
+})();
+
+// Ícones dos serviços se redesenham ao passar o mouse
+$$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
+
+// Chuva de ipês: contador + flores caindo, o mouse faz vento
+(() => {
+  const sec = $('.ipes'); if (!sec) return;
+  const num = $('[data-conta]', sec);
+  if (num) naTela(num, (v) => {
+    if (!v || num.dataset.feito) return; num.dataset.feito = 1;
+    if (calmo) return; const alvo = +num.dataset.conta, t0 = performance.now();
+    const passo = t => { const k = Math.min(1, (t - t0) / 1800); num.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }, {threshold:.6});
+  if (calmo) return;
+  const cv = $('.ipes-canvas', sec), ctx = cv.getContext('2d');
+  const CORES = ['#E9B925', '#F2C94C', '#E48AB0', '#D46A9C', '#9B6BC4', '#7E57B0', '#F5F2EA'];
+  let W, H, dpr, flores = [], rodando = false, vento = 0, mx = -999, my = -999, mvx = 0;
+  const nova = (topo) => ({ x: Math.random() * W, y: topo ? -20 - Math.random() * H * .3 : Math.random() * H, r: 5 + Math.random() * 7, c: CORES[Math.random() * CORES.length | 0], a: Math.random() * 6.28, va: (Math.random() - .5) * .04, vy: .4 + Math.random() * .7, vx: 0, f: Math.random() * 6.28, flor: Math.random() < .45 });
+  const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.round(Math.min(110, W / 12)); while (flores.length < n) flores.push(nova(false)); flores.length = n; };
+  const petala = (r) => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(r * .55, -r * .3, r * .5, -r, 0, -r * 1.15); ctx.bezierCurveTo(-r * .5, -r, -r * .55, -r * .3, 0, 0); ctx.fill(); };
+  const desenha = () => {
+    ctx.clearRect(0, 0, W, H); vento *= .96; mvx *= .9;
+    for (const p of flores) {
+      p.f += .03; const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+      if (d2 < 22000) { const k = 1 - d2 / 22000; p.vx += mvx * .06 * k + (dx > 0 ? 1 : -1) * .25 * k; p.vy += (dy > 0 ? .15 : -.1) * k; }
+      p.vx = p.vx * .97 + Math.sin(p.f) * .05 + vento * .02; p.vy = Math.min(2.2, p.vy * .99 + .01);
+      p.x += p.vx; p.y += p.vy; p.a += p.va + p.vx * .01;
+      if (p.y > H + 20 || p.x < -40 || p.x > W + 40) Object.assign(p, nova(true));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = .92;
+      if (p.flor) { for (let i = 0; i < 5; i++) { ctx.rotate(1.2566); petala(p.r * .75); } ctx.fillStyle = '#5b3d12'; ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(0, 0, p.r * .16, 0, 6.28); ctx.fill(); }
+      else { ctx.scale(1, .7 + Math.sin(p.f * 2) * .3); petala(p.r); }
+      ctx.restore();
+    }
+    if (rodando) requestAnimationFrame(desenha);
+  };
+  sec.addEventListener('pointermove', e => { const r = sec.getBoundingClientRect(), nx = e.clientX - r.left; mvx = nx - (mx < -900 ? nx : mx); mx = nx; my = e.clientY - r.top; vento += mvx * .05; });
+  sec.addEventListener('pointerleave', () => { mx = my = -999; });
+  addEventListener('resize', () => { if (W) medir(); });
+  naTela(sec, v => { if (v && !rodando) { if (!W) medir(); rodando = true; requestAnimationFrame(desenha); } else if (!v) rodando = false; });
+})();
+
+// Grama: cada folha se afasta do mouse (ou do dedo)
+(() => {
+  const cv = $('.grama'); if (!cv) return;
+  const ctx = cv.getContext('2d'); let W, H, dpr, laminas = [], rodando = false, mx = -999, t = 0;
+  const VERDES = ['#4E7A2A', '#5E8C33', '#3F6A24', '#6F9C3E', '#7FAE47', '#355C1F'];
+  const medir = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    laminas = []; const n = Math.round(W / 3.2);
+    for (let i = 0; i < n; i++) laminas.push({ x: (i + Math.random()) * W / n, h: H * (.35 + Math.random() * .62), w: 2 + Math.random() * 2.6, c: VERDES[Math.random() * VERDES.length | 0], f: Math.random() * 6.28, b: 0 });
+    laminas.sort((a, b) => a.h - b.h);
+  };
+  const desenha = () => {
+    t += .016; ctx.clearRect(0, 0, W, H);
+    for (const l of laminas) {
+      const d = l.x - mx, alvo = Math.abs(d) < 90 ? Math.sign(d || 1) * (1 - Math.abs(d) / 90) * 1.1 : 0;
+      l.b += (alvo - l.b) * .12;
+      const sway = calmo ? 0 : Math.sin(t * 1.6 + l.f + l.x * .004) * .1;
+      const ang = sway + l.b, tx = l.x + Math.sin(ang) * l.h, ty = H - Math.cos(ang) * l.h;
+      const cx = l.x + Math.sin(ang * .5) * l.h * .5, cy = H - l.h * .55;
+      ctx.fillStyle = l.c; ctx.beginPath(); ctx.moveTo(l.x - l.w / 2, H); ctx.quadraticCurveTo(cx - l.w * .3, cy, tx, ty); ctx.quadraticCurveTo(cx + l.w * .3, cy, l.x + l.w / 2, H); ctx.fill();
+    }
+    if (rodando) requestAnimationFrame(desenha);
+  };
+  const mover = e => { const r = cv.getBoundingClientRect(); if (e.clientY < r.top - 40 || e.clientY > r.bottom + 10) { mx = -999; return; } mx = e.clientX - r.left; };
+  addEventListener('pointermove', mover, {passive:true});
+  cv.addEventListener('pointerleave', () => { mx = -999; });
+  addEventListener('resize', () => { if (W) { medir(); if (!rodando) desenha(); } });
+  naTela(cv, v => { if (v && !rodando) { if (!W) medir(); rodando = true; requestAnimationFrame(desenha); } else if (!v) rodando = false; });
+})();
 
 const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();

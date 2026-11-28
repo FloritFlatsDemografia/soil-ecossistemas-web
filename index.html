@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Soil Ecossistemas | Paisagismo em Londrina">
 <meta property="og:description" content="Jardins, pomares e áreas verdes pensados por quem entende de solo e de plantas.">
-<meta property="og:image" content="https://floritflatsdemografia.github.io/soil-ecossistemas-web/img/hero-wide.webp">
+<meta property="og:image" content="https://floritflatsdemografia.github.io/soil-ecossistemas-web/img/slide-bromelias.webp">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#F0F1EA">
 <link rel="icon" href="img/favicon.png" type="image/png">
@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=10">
-<link rel="preload" as="image" href="img/hero-wide.webp" media="(min-width:701px)">
-<link rel="preload" as="image" href="img/hero-retrato.webp" media="(max-width:700px)">
+<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="preload" as="image" href="img/slide-bromelias.webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="img/slide-bromelias-m.webp" media="(max-width:700px)">
 <script>try{if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://floritflatsdemografia.github.io/soil-ecossistemas-web/#empresa",
@@ -94,10 +94,32 @@
 <main id="conteudo">
 
 <section class="hero" id="inicio">
-  <picture>
-    <source media="(max-width:700px)" srcset="img/hero-retrato.webp">
-    <img class="hero-fundo" src="img/hero-wide.webp" alt="Jardim com gramado, palmeira e canteiro de cordilines vermelhas junto ao muro, em Londrina" width="1440" height="810" fetchpriority="high">
-  </picture>
+  <div class="slides" aria-roledescription="carrossel" aria-label="Jardins feitos pela Soil Ecossistemas">
+    <picture class="slide ativo" data-legenda="Bromélias guzmânia e monstera, residência em Londrina">
+      <source media="(max-width:700px)" srcset="img/slide-bromelias-m.webp">
+      <img src="img/slide-bromelias.webp" alt="Canteiro com bromélias vermelhas em forma de estrela e folhagens" width="1440" height="810" fetchpriority="high">
+    </picture>
+    <picture class="slide" data-legenda="Podocarpos no muro e palmeira rabo-de-raposa">
+      <source media="(max-width:700px)" srcset="img/slide-palmeiras-m.webp">
+      <img src="img/slide-palmeiras.webp" alt="Palmeira e podocarpos plantados junto a muro branco, com ciprestes e céu azul ao fundo" width="1440" height="810" fetchpriority="low" decoding="async">
+    </picture>
+    <picture class="slide" data-legenda="Jardim oriental com bambus, buxinhos e pedras">
+      <source media="(max-width:700px)" srcset="img/slide-oriental-m.webp">
+      <img src="img/slide-oriental.webp" alt="Jardim oriental com lanternas de pedra, buxinhos em bola e bambus" width="1440" height="810" fetchpriority="low" decoding="async">
+    </picture>
+    <picture class="slide" data-legenda="Oliveiras de 30 anos transplantadas">
+      <source media="(max-width:700px)" srcset="img/slide-oliveiras-m.webp">
+      <img src="img/slide-oliveiras.webp" alt="Oliveira adulta de tronco retorcido plantada junto à grade" width="1440" height="810" fetchpriority="low" decoding="async">
+    </picture>
+    <picture class="slide" data-legenda="Pomar implantado no Ecovilas do Lago">
+      <source media="(max-width:700px)" srcset="img/slide-pomar-m.webp">
+      <img src="img/slide-pomar.webp" alt="Terreno com mudas de frutíferas e o lago ao fundo" width="1440" height="810" fetchpriority="low" decoding="async">
+    </picture>
+    <picture class="slide" data-legenda="Canteiro de folhagens e cordilines junto ao muro">
+      <source media="(max-width:700px)" srcset="img/slide-jardim-m.webp">
+      <img src="img/slide-jardim.webp" alt="Jardim com gramado, palmeira e cordilines vermelhas junto ao muro" width="1440" height="810" fetchpriority="low" decoding="async">
+    </picture>
+  </div>
   <div class="wrap">
     <div class="hero-txt">
       <h1>Jardim bonito começa no solo.</h1>
@@ -107,7 +129,18 @@
         <a class="btn btn-claro" href="#projetos">Ver projetos</a>
       </div>
     </div>
-    <p class="credencial"><img src="img/logo-claro.png" alt="" width="40" height="54">Leonardo Mendes, engenheiro agrônomo<br>CREA-PR 169381/D</p>
+    <div class="hero-lado">
+      <p class="slide-legenda" aria-live="polite">Bromélias guzmânia e monstera, residência em Londrina</p>
+      <div class="slide-barras" role="group" aria-label="Escolher foto">
+        <button type="button" aria-label="Foto 1" aria-current="true"><span></span></button>
+        <button type="button" aria-label="Foto 2"><span></span></button>
+        <button type="button" aria-label="Foto 3"><span></span></button>
+        <button type="button" aria-label="Foto 4"><span></span></button>
+        <button type="button" aria-label="Foto 5"><span></span></button>
+        <button type="button" aria-label="Foto 6"><span></span></button>
+      </div>
+      <p class="credencial"><img src="img/logo-claro.png" alt="" width="40" height="54">Leonardo Mendes, engenheiro agrônomo<br>CREA-PR 169381/D</p>
+    </div>
   </div>
 </section>
 
@@ -118,7 +151,8 @@
       <p>Antes de escolher a planta, a gente olha para o que está embaixo dela. Cada jardim passa por quatro etapas, da terra até a última folha.</p>
     </div>
   </section>
-  <section class="horizonte camada" aria-labelledby="t-p1">
+  <div class="camadas">
+    <section class="horizonte camada" aria-labelledby="t-p1">
     <div class="camada-foto"><img src="img/terreno-4.webp" alt="Vista aérea de uma casa com o terreno sendo preparado para o paisagismo" loading="lazy" width="1080" height="1440"></div>
     <div class="camada-txt">
       <span class="num" aria-hidden="true">1</span>
@@ -127,7 +161,7 @@
       <p class="detalhe">Londrina tem a famosa terra roxa: argilosa e fértil, mas que compacta fácil e pede correção antes do plantio.</p>
     </div>
   </section>
-  <section class="horizonte camada" aria-labelledby="t-p2">
+    <section class="horizonte camada" aria-labelledby="t-p2">
     <div class="camada-foto"><img src="img/terreno-projeto.webp" alt="Prancha de projeto paisagístico com a planta da casa e fotos das espécies" loading="lazy" width="1080" height="1440"></div>
     <div class="camada-txt">
       <span class="num" aria-hidden="true">2</span>
@@ -135,15 +169,16 @@
       <p>Escolha das espécies pensando no clima, no tempo que você tem para cuidar e no orçamento. Você vê a proposta antes de qualquer muda ir para a terra.</p>
     </div>
   </section>
-  <section class="horizonte camada" aria-labelledby="t-p3">
+    <section class="horizonte camada" aria-labelledby="t-p3">
     <div class="camada-foto"><img src="img/floreira-1.webp" alt="Floreira com solo preparado, mangueiras de gotejamento e mudas recém-plantadas" loading="lazy" width="1080" height="1350"></div>
     <div class="camada-txt">
+      <div class="gotejo" aria-hidden="true"><span class="tubo"></span><i style="--x:18%;--d:0s"></i><i style="--x:50%;--d:.7s"></i><i style="--x:82%;--d:1.3s"></i></div>
       <span class="num" aria-hidden="true">3</span>
       <h3 id="t-p3">Implantação</h3>
       <p>Preparo e correção do solo, adubação, plantio, irrigação por gotejamento quando faz sentido e acabamento com casca de pinus, pedrisco ou pedras.</p>
     </div>
   </section>
-  <section class="horizonte camada" aria-labelledby="t-p4">
+    <section class="horizonte camada" aria-labelledby="t-p4">
     <div class="camada-foto"><img src="img/manut-centro-2.webp" alt="Jardim bem cuidado com gramado, árvore e canteiros em residência de Londrina" loading="lazy" width="1200" height="1200"></div>
     <div class="camada-txt">
       <span class="num" aria-hidden="true">4</span>
@@ -151,12 +186,23 @@
       <p>Poda, adubação, controle de pragas e de plantas daninhas, roçagem e coroamento. O jardim continua bonito depois que a obra termina.</p>
     </div>
   </section>
+  <svg class="raiz" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path class="raiz-tronco" pathLength="1" d="M50 0C44 60 57 120 50 180S43 300 51 380 58 520 49 600 44 760 52 840 50 960 48 1000"/>
+    <path class="raiz-ramo" style="--y:.2" pathLength="1" d="M50 200C40 215 30 222 14 240"/>
+    <path class="raiz-ramo" style="--y:.28" pathLength="1" d="M51 280C62 292 74 300 90 318"/>
+    <path class="raiz-ramo" style="--y:.45" pathLength="1" d="M51 450C40 468 26 476 8 492"/>
+    <path class="raiz-ramo" style="--y:.55" pathLength="1" d="M50 548C62 560 78 566 94 584"/>
+    <path class="raiz-ramo" style="--y:.7" pathLength="1" d="M48 700C38 718 24 730 10 748"/>
+    <path class="raiz-ramo" style="--y:.8" pathLength="1" d="M51 800C62 812 74 822 88 842"/>
+    <path class="raiz-ramo" style="--y:.92" pathLength="1" d="M50 920C42 934 34 946 22 962"/>
+  </svg>
+  </div>
 </div>
 
 <section class="destaque" id="destaque" aria-labelledby="t-dest">
   <div class="destaque-pin">
     <div class="destaque-foto">
-      <img src="img/destaque-casa.webp?v=10" srcset="img/destaque-casa-sm.webp?v=10 800w, img/destaque-casa.webp?v=10 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
+      <img src="img/destaque-casa.webp?v=11" srcset="img/destaque-casa-sm.webp?v=11 800w, img/destaque-casa.webp?v=11 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
     </div>
     <div class="wrap destaque-txt"><div class="destaque-caixa">
       <h2 id="t-dest">3.000 m² de jardim, do papel à grama.</h2>
@@ -186,6 +232,18 @@
   </div>
 </section>
 <dialog class="ficha" id="ficha"></dialog>
+
+<section class="ipes" id="arvores" aria-labelledby="t-ipes">
+  <canvas class="ipes-canvas" aria-hidden="true"></canvas>
+  <div class="wrap ipes-in">
+    <p class="ipes-num" aria-hidden="true"><span data-conta="260">260</span></p>
+    <div>
+      <h2 id="t-ipes">260 árvores plantadas nas ruas de um loteamento em Londrina.</h2>
+      <p>Ipês branco, amarelo, rosa e roxo, sibipiruna, resedá-gigante, jacarandá-de-minas, alecrim-de-campinas e carobinha. Mexa o mouse para fazer vento.</p>
+      <button class="btn btn-claro" type="button" data-abre="arborizacao-loteamento">Ver o projeto</button>
+    </div>
+  </div>
+</section>
 
 <section class="sec antes-depois-sec" id="antes-e-depois" aria-labelledby="t-ad">
   <div class="wrap ad-grid">
@@ -247,6 +305,7 @@
 </section>
 
 <section class="sec sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="folhas-fundo" aria-hidden="true"><span class="f1"><svg viewBox="0 0 200 220"><path class="lamina" d="M100 212C40 192 2 142 6 86 10 36 56 4 100 26 144 4 190 36 194 86 198 142 160 192 100 212Z"/><path class="corte" d="M100 210V34M10 92l62 16M16 140l58-2M44 180l40-20M190 92l-62 16M184 140l-58-2M156 180l-40-20"/><g class="furo"><ellipse cx="78" cy="78" rx="7" ry="11"/><ellipse cx="122" cy="78" rx="7" ry="11"/><ellipse cx="74" cy="120" rx="6" ry="9"/><ellipse cx="126" cy="120" rx="6" ry="9"/></g></svg></span><span class="f2"><svg viewBox="0 0 200 220"><path class="lamina" d="M100 212C40 192 2 142 6 86 10 36 56 4 100 26 144 4 190 36 194 86 198 142 160 192 100 212Z"/><path class="corte" d="M100 210V34M10 92l62 16M16 140l58-2M44 180l40-20M190 92l-62 16M184 140l-58-2M156 180l-40-20"/><g class="furo"><ellipse cx="78" cy="78" rx="7" ry="11"/><ellipse cx="122" cy="78" rx="7" ry="11"/><ellipse cx="74" cy="120" rx="6" ry="9"/><ellipse cx="126" cy="120" rx="6" ry="9"/></g></svg></span><span class="f3"><svg viewBox="0 0 200 220"><path class="lamina" d="M100 212C40 192 2 142 6 86 10 36 56 4 100 26 144 4 190 36 194 86 198 142 160 192 100 212Z"/><path class="corte" d="M100 210V34M10 92l62 16M16 140l58-2M44 180l40-20M190 92l-62 16M184 140l-58-2M156 180l-40-20"/><g class="furo"><ellipse cx="78" cy="78" rx="7" ry="11"/><ellipse cx="122" cy="78" rx="7" ry="11"/><ellipse cx="74" cy="120" rx="6" ry="9"/><ellipse cx="126" cy="120" rx="6" ry="9"/></g></svg></span></div>
   <div class="wrap sobre-grid">
     <div class="sobre-fotos">
       <img src="img/oliveiras-2-sm.webp" alt="Oliveira adulta recém-plantada junto à grade" loading="lazy" width="600" height="800">
@@ -333,6 +392,7 @@
 
 </main>
 
+<canvas class="grama" aria-hidden="true"></canvas>
 <footer class="rodape">
   <div class="wrap">
     <div>
@@ -363,6 +423,6 @@
 
 <a class="wa" data-wa="Olá, Leonardo! Vim pelo site da Soil Ecossistemas." href="#orcamento" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
-<script src="js/site.js?v=10"></script>
+<script src="js/site.js?v=11"></script>
 </body>
 </html>
