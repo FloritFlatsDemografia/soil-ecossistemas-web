@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 <link rel="preload" as="image" href="img/slide-bromelias.webp" media="(min-width:701px)">
 <link rel="preload" as="image" href="img/slide-bromelias-m.webp" media="(max-width:700px)">
 <script>try{if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
@@ -152,16 +152,22 @@
     </div>
   </section>
   <div class="camadas">
-    <section class="horizonte camada" aria-labelledby="t-p1">
+    <section class="horizonte camada camada-leo" aria-labelledby="t-p1">
     <div class="camada-foto"><img src="img/terreno-4.webp" alt="Vista aérea de uma casa com o terreno sendo preparado para o paisagismo" loading="lazy" width="1080" height="1440"></div>
     <div class="camada-txt">
-      <div class="num-retrato">
-        <span class="num" aria-hidden="true">1</span>
-        <figure class="retrato"><img src="img/leonardo-traco.png" alt="Retrato em traço de Leonardo Mendes" width="600" height="600" loading="lazy"><figcaption>Leonardo Mendes<br><small>engenheiro agrônomo</small></figcaption></figure>
-      </div>
+      <figure class="serigrafia" aria-label="Retrato de Leonardo Mendes, engenheiro agrônomo">
+        <img class="s1" src="img/leo-c1.png" alt="" width="795" height="872" loading="lazy">
+        <img class="s2" src="img/leo-c2.png" alt="" width="795" height="872" loading="lazy">
+        <img class="s3" src="img/leo-c3.png" alt="Retrato em serigrafia de Leonardo Mendes" width="795" height="872" loading="lazy">
+        <figcaption>Leonardo Mendes<br><small>engenheiro agrônomo · CREA-PR 169381/D</small></figcaption>
+      </figure>
+      <div class="leo-txt">
+
+      <span class="num" aria-hidden="true">1</span>
       <h3 id="t-p1">Visita e diagnóstico</h3>
       <p>Vamos até o local ver sol, sombra, drenagem, espaço e o estado do solo. É aí que se decide o que vai crescer bem e o que não vale a pena plantar.</p>
       <p class="detalhe">Londrina tem a famosa terra roxa: argilosa e fértil, mas que compacta fácil e pede correção antes do plantio.</p>
+    </div>
     </div>
   </section>
     <section class="horizonte camada" aria-labelledby="t-p2">
@@ -205,7 +211,7 @@
 <section class="destaque" id="destaque" aria-labelledby="t-dest">
   <div class="destaque-pin">
     <div class="destaque-foto">
-      <img src="img/destaque-casa.webp?v=19" srcset="img/destaque-casa-sm.webp?v=19 800w, img/destaque-casa.webp?v=19 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
+      <img src="img/destaque-casa.webp?v=20" srcset="img/destaque-casa-sm.webp?v=20 800w, img/destaque-casa.webp?v=20 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
     </div>
     <div class="wrap destaque-txt"><div class="destaque-caixa">
       <h2 id="t-dest">3.000 m² de jardim, do papel à grama.</h2>
@@ -320,23 +326,6 @@
       </ul>
     </div>
     <figure class="manut-foto"><img src="img/manut-centro-1.webp" alt="Jardim com gramado e arbustos podados em residência no centro de Londrina" loading="lazy" width="1200" height="1200"><figcaption>Residência na região central, 10 anos de manutenção</figcaption></figure>
-  </div>
-  <div class="wrap coroa-grid">
-    <div class="coroa-txt">
-      <h3>Experimente fazer um coroamento</h3>
-      <p>Coroamento é limpar o círculo em volta da árvore ou da muda, tirando mato e grama. Passe o mouse ou o dedo sobre o mato para limpar.</p>
-      <p class="coroa-status" aria-live="polite">Mato no círculo: 100%</p>
-      <ul class="coroa-benef">
-        <li>A planta não divide água, luz e nutrientes com o mato.</li>
-        <li>A roçadeira não encosta no tronco e não fere a casca.</li>
-        <li>O adubo vai direto para a raiz, como os grânulos brancos da foto.</li>
-      </ul>
-      <button type="button" class="btn btn-linha coroa-reset">Deixar o mato voltar</button>
-    </div>
-    <div class="coroa" aria-label="Foto de um coroamento com terra roxa e adubo em volta de uma palmeira, coberta por mato desenhado que pode ser limpo" role="img">
-      <img src="img/coroa-base.webp" alt="" width="1000" height="1000" loading="lazy">
-      <canvas class="coroa-mato" aria-hidden="true"></canvas>
-    </div>
   </div>
 </section>
 
@@ -508,6 +497,6 @@
   <ol class="trep-folhas"></ol>
 </nav>
 <div class="beija-flor" aria-hidden="true"><svg viewBox="0 0 120 80"><g class="bf-corpo"><path class="bf-cauda" d="M30 44L4 54 8 46 2 40 30 38Z"/><ellipse class="bf-tronco" cx="48" cy="42" rx="22" ry="11" transform="rotate(-12 48 42)"/><circle class="bf-cabeca" cx="70" cy="33" r="9"/><path class="bf-bico" d="M78 31L116 25 79 35Z"/><circle class="bf-olho" cx="73" cy="31" r="1.6"/><path class="bf-gola" d="M64 38q6 6 12 0q-4 8-12 0Z"/></g><g class="bf-asa"><path d="M50 36C44 14 52 2 70 0 64 12 60 24 54 38Z"/></g></svg></div>
-<script src="js/site.js?v=19"></script>
+<script src="js/site.js?v=20"></script>
 </body>
 </html>

@@ -441,59 +441,6 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
   setTimeout(() => { posicoes(); upd(); }, 2500);
 })();
 
-// Coroamento: limpar o mato com o mouse ou o dedo
-(() => {
-  const box = $('.coroa'); if (!box) return;
-  const grid = $('.coroa-grid'), cv = $('.coroa-mato', box), ctx = cv.getContext('2d'), status = $('.coroa-status'), reset = $('.coroa-reset');
-  const CX = .555, CY = .625, RX = .40, RY = .285, dentro = (x, y) => ((x - CX) / RX) ** 2 + ((y - CY) / RY) ** 2 <= 1 && !(x > .405 && x < .665 && y < .66);
-  let S, dpr, total = 0, feito = false, ultimo = null, seed = 3;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const VERDES = ['#4f7f2a', '#5f9234', '#3e6a22', '#78a842', '#6b8f2e'];
-  const mato = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2); S = box.clientWidth; cv.width = cv.height = S * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, S, S); seed = 3; feito = false; grid.classList.remove('feito');
-    const n = 2600;
-    for (let i = 0; i < n; i++) {
-      const x = rnd(), y = rnd(); if (!dentro(x, y)) continue;
-      const px = x * S, py = y * S, tipo = rnd(), cor = VERDES[(rnd() * VERDES.length) | 0], esc = S / 600;
-      ctx.save(); ctx.translate(px, py); ctx.rotate(rnd() * 6.28); ctx.fillStyle = cor; ctx.strokeStyle = cor;
-      if (tipo < .55) { ctx.lineWidth = 1.6 * esc; ctx.lineCap = 'round'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(0, 0); const a = (rnd() - .5) * 1.6, l = (10 + rnd() * 14) * esc; ctx.quadraticCurveTo(Math.sin(a) * l * .5, -l * .6, Math.sin(a) * l, -l); ctx.stroke(); } }
-      else if (tipo < .8) { for (let k = 0; k < 3; k++) { ctx.rotate(2.094); ctx.beginPath(); ctx.arc(0, -5 * esc, 4.6 * esc, 0, 6.28); ctx.fill(); } }
-      else if (tipo < .96) { for (let k = 0; k < 7; k++) { ctx.rotate(.9); ctx.beginPath(); ctx.ellipse(0, -9 * esc, 3 * esc, 9 * esc, 0, 0, 6.28); ctx.fill(); } }
-      else { ctx.fillStyle = '#f2cf3a'; ctx.beginPath(); ctx.arc(0, 0, 3.4 * esc, 0, 6.28); ctx.fill(); }
-      ctx.restore();
-    }
-    total = conta(); atualiza();
-  };
-  const conta = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data, w = cv.width; let c = 0; for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) { const px = ((x + .5) / 48 * w) | 0, py = ((y + .5) / 48 * w) | 0; if (d[(py * w + px) * 4 + 3] > 40) c++; } return c; };
-  const atualiza = () => {
-    const resta = total ? Math.round(conta() / total * 100) : 0;
-    status.textContent = feito ? 'Coroamento feito. Agora a planta respira.' : `Mato no círculo: ${resta}%`;
-    if (!feito && resta <= 22) { feito = true; grid.classList.add('feito'); cv.style.transition = 'opacity .8s'; cv.style.opacity = 0; status.textContent = 'Coroamento feito. Agora a planta respira.'; }
-  };
-  const limpa = (x, y) => {
-    ctx.globalCompositeOperation = 'destination-out'; const r = S * .075;
-    const g = ctx.createRadialGradient(x, y, r * .3, x, y, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    const pts = ultimo ? Math.max(1, Math.ceil(Math.hypot(x - ultimo[0], y - ultimo[1]) / (r * .4))) : 1;
-    for (let i = 1; i <= pts; i++) { const ix = ultimo ? ultimo[0] + (x - ultimo[0]) * i / pts : x, iy = ultimo ? ultimo[1] + (y - ultimo[1]) * i / pts : y; ctx.save(); ctx.translate(ix - x, iy - y); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill(); ctx.restore(); }
-    ultimo = [x, y];
-  };
-  let tick = 0;
-  const mover = e => {
-    if (feito) return; if (e.pointerType !== 'mouse' && !e.pressure && e.type === 'pointermove' && e.buttons === 0) return;
-    const r = box.getBoundingClientRect(); limpa(e.clientX - r.left, e.clientY - r.top);
-    const now = performance.now(); if (now - tick > 250) { tick = now; atualiza(); }
-  };
-  box.addEventListener('pointermove', mover);
-  box.addEventListener('pointerdown', e => { ultimo = null; box.setPointerCapture && box.setPointerCapture(e.pointerId); mover(e); });
-  box.addEventListener('pointerleave', () => { ultimo = null; atualiza(); });
-  box.addEventListener('pointerup', () => { ultimo = null; atualiza(); });
-  reset.addEventListener('click', () => { cv.style.transition = 'none'; cv.style.opacity = 1; mato(); });
-  naTela(box, v => { if (v && !S) mato(); }, {rootMargin:'200px'});
-  addEventListener('resize', () => { if (S && Math.abs(box.clientWidth - S) > 4) mato(); });
-})();
-
 // Monte seu jardim: o desenho acompanha o formulário
 (() => {
   const form = $('#form-orc'), jv = $('.jardim-vivo'); if (!form || !jv) return;
