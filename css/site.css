@@ -694,3 +694,31 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .topo .btn:hover{background:#f0c955}
 @media (max-width:1180px){.topo .menu{background:var(--folha);color:var(--calcario);border-color:#ffffff14}.topo .menu a{border-color:#ffffff14}}
 .hero{margin-top:0!important;height:calc(100svh - 76px)!important}
+.topo .btn{background:var(--terra)!important;color:#fff!important;border-color:var(--terra)!important}
+.topo .btn:hover{background:#561f14!important}
+.manut-cta{background:var(--terra)!important;color:#fff!important}.manut-cta:hover{background:#561f14!important}
+.topo{transition:transform .35s ease,border-color .2s}
+.topo.escondido{transform:translateY(-100%)}
+/* Ícones animados ao lado dos números das etapas */
+.num-ico{display:inline-block;width:clamp(56px,6vw,80px);height:clamp(56px,6vw,80px);margin-left:1rem;vertical-align:bottom;color:var(--ipe)}
+.num-ico svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico-lupa .lente{animation:lupa 3.6s ease-in-out infinite}
+@keyframes lupa{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-6px)}50%{transform:translate(6px,10px)}75%{transform:translate(-8px,2px)}}
+.ico-lupa .sol{animation:gira 8s linear infinite;transform-origin:52px 14px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ico-lapis .traco{stroke-dasharray:120;stroke-dashoffset:120;animation:desenha 3s ease-in-out infinite}
+.ico-lapis .lapis{animation:lapis 3s ease-in-out infinite}
+@keyframes desenha{0%{stroke-dashoffset:120}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-120}}
+@keyframes lapis{0%{transform:translate(0,0)}60%,85%{transform:translate(40px,-8px)}100%{transform:translate(0,0)}}
+.ico-muda .broto{transform-origin:32px 52px;animation:cresce 3.2s ease-out infinite}
+.ico-muda .gota{animation:pinga 1.6s ease-in infinite}
+@keyframes cresce{0%{transform:scale(0)}55%,90%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+@keyframes pinga{0%{transform:translateY(0);opacity:1}80%{transform:translateY(22px);opacity:1}100%{transform:translateY(24px);opacity:0}}
+.ico-tesoura .l1{transform-origin:30px 34px;animation:corta1 1.2s ease-in-out infinite}
+.ico-tesoura .l2{transform-origin:30px 34px;animation:corta2 1.2s ease-in-out infinite}
+.ico-tesoura .folha{animation:cai 2.4s ease-in infinite}
+@keyframes corta1{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(0)}}
+@keyframes corta2{0%,100%{transform:rotate(14deg)}50%{transform:rotate(0)}}
+@keyframes cai{0%,40%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-10px,30px) rotate(-60deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.num-ico *{animation:none!important}}
+.camada .num .num-ico{-webkit-text-stroke:0;vertical-align:middle;width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);margin-left:1.2rem}

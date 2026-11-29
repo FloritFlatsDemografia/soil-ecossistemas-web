@@ -553,3 +553,15 @@ $$('.sv').forEach(t => t.addEventListener('click', () => { const o = t.classList
   [...hs, ...ps].forEach(e => io.observe(e)); })();
 // Botão de manutenção marca a opção no formulário
 (() => { const b = $('.manut-cta'); if (!b) return; b.addEventListener('click', () => { const c = $$('input[name="servico"]').find(i => i.value === 'Manutenção'); if (c && !c.checked) c.click(); }); })();
+// Menu some ao rolar para baixo e volta ao subir
+(() => { const t = $('.topo'); if (!t) return; let y0 = scrollY;
+  addEventListener('scroll', () => { const y = scrollY; if (t.classList.contains('menu-aberto')) return;
+    t.classList.toggle('escondido', y > y0 && y > 120); y0 = y; }, {passive:true}); })();
+// Ícones animados das etapas
+(() => { const IC = [
+ ['lupa','<g class="sol"><circle cx="52" cy="14" r="5"/><path d="M52 3v3M52 22v3M41 14h3M60 14h3"/></g><path d="M4 58h56"/><g class="lente"><circle cx="24" cy="30" r="11"/><path d="M32 38l9 9"/></g>'],
+ ['lapis','<rect x="4" y="10" width="56" height="44" rx="3"/><path class="traco" d="M12 44c8-10 16 4 24-6s14-4 20-10"/><g class="lapis"><path d="M10 50l4-10 22-22 6 6-22 22z"/></g>'],
+ ['muda','<path d="M6 54h52"/><g class="broto"><path d="M32 52V34"/><path d="M32 40c-8 0-12-5-12-11 7 0 12 4 12 11zM32 36c0-8 5-12 12-12 0 7-5 12-12 12z"/></g><path class="gota" d="M46 6c2 3 3 5 3 6a3 3 0 0 1-6 0c0-1 1-3 3-6z"/>'],
+ ['tesoura','<g class="l1"><path d="M30 34L56 20"/><circle cx="20" cy="40" r="6"/><path d="M25 37l5-3"/></g><g class="l2"><path d="M30 34L56 48"/><circle cx="20" cy="28" r="6"/><path d="M25 31l5 3"/></g><path class="folha" d="M50 12c4-6 10-6 12-4-2 5-8 7-12 4z"/>']];
+ $$('.camada .num').forEach((n, i) => { const c = IC[i]; if (!c) return;
+   n.insertAdjacentHTML('beforeend', `<span class="num-ico ico-${c[0]}" aria-hidden="true"><svg viewBox="0 0 64 64">${c[1]}</svg></span>`); }); })();
