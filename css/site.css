@@ -281,7 +281,7 @@ p{margin:0 0 1em;max-width:62ch}
 @media (max-width:860px){.ad-grid{grid-template-columns:1fr}.ad{width:100%}.ad-tabs{flex-direction:row;flex-wrap:wrap}.ad-tabs button{border-left:0;border-bottom:3px solid #0000001f;padding:.5rem .2rem;margin-right:.8rem}}
 
 /* Projeto em destaque: a foto abre até ocupar a tela */
-.destaque{position:relative;height:230vh;background:var(--calcario);--p:0}
+.destaque{position:relative;height:230vh;background:var(--h-o);--p:0}
 .destaque-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end;color:var(--calcario)}
 .destaque-foto{position:absolute;inset:0;clip-path:inset(calc((1 - var(--p)) * 14%) calc((1 - var(--p)) * 16%) round calc((1 - var(--p)) * 36px));will-change:clip-path}
 .destaque-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;transform:scale(calc(1.22 - var(--p) * .22));will-change:transform}
@@ -452,14 +452,6 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 @media (max-width:860px){.guias{grid-template-columns:1fr}}
 
 
-/* Luz filtrada pelas folhas nas fotos dos projetos */
-.proj .foto::after{content:"";position:absolute;inset:-25%;pointer-events:none;opacity:0;transition:opacity .7s ease;mix-blend-mode:multiply;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%231c2a10' fill-opacity='.8'%3E%3Cellipse cx='60' cy='70' rx='46' ry='18' transform='rotate(-30 60 70)'/%3E%3Cellipse cx='150' cy='40' rx='40' ry='15' transform='rotate(25 150 40)'/%3E%3Cellipse cx='250' cy='90' rx='52' ry='20' transform='rotate(-10 250 90)'/%3E%3Cellipse cx='90' cy='190' rx='44' ry='16' transform='rotate(40 90 190)'/%3E%3Cellipse cx='210' cy='210' rx='58' ry='22' transform='rotate(-35 210 210)'/%3E%3Cellipse cx='320' cy='230' rx='40' ry='15' transform='rotate(15 320 230)'/%3E%3Cellipse cx='40' cy='300' rx='50' ry='18' transform='rotate(-20 40 300)'/%3E%3Cellipse cx='160' cy='320' rx='42' ry='16' transform='rotate(30 160 320)'/%3E%3Cellipse cx='290' cy='330' rx='48' ry='18' transform='rotate(-40 290 330)'/%3E%3C/g%3E%3C/svg%3E") 0 0/360px 360px}
-.proj .foto::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(60% 50% at 30% 20%,#fff3c41f,transparent 70%);mix-blend-mode:screen}
-.proj:hover .foto::after{opacity:1}
-.proj:hover .foto::before{opacity:1}
-@media (prefers-reduced-motion:no-preference){.proj:hover .foto::after{animation:brisa 7s ease-in-out infinite alternate}}
-@keyframes brisa{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(2%,-1.5%) rotate(1deg)}70%{transform:translate(-1.5%,1%) rotate(-.6deg)}100%{transform:translate(1%,2%) rotate(.8deg)}}
 .proj .n,.proj .etiqueta{z-index:2}
 
 /* Antes e depois: alça de folha e brotos que nascem quando o "depois" aparece */
@@ -626,11 +618,11 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .sv{position:relative;overflow:hidden;border-radius:var(--r);background:#1c140d;cursor:pointer;isolation:isolate;outline-offset:3px}
 .sv.g{grid-column:span 2;grid-row:span 2}.sv.l{grid-column:span 2}.sv.a{grid-row:span 2}
 .sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
-.sv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1c140df2 0%,#1c140d99 35%,#1c140d10 70%);transition:background .5s}
+.sv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1c140df5 0%,#1c140dbb 40%,#1c140d30 75%);transition:background .5s}
 .sv-txt{position:absolute;inset:auto 0 0 0;padding:1.1rem 1.2rem 1.2rem;color:var(--calcario)}
 .sv-n{display:block;font-size:.8rem;color:var(--ipe);margin-bottom:.3rem;font-variant-numeric:tabular-nums}
-.sv h3{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.15;margin:0}
-.sv.g h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.sv h3{font-size:clamp(1.35rem,2vw,1.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0;text-shadow:0 2px 14px #000a}
+.sv.g h3{font-size:clamp(2rem,3.6vw,3.2rem)}
 .sv p{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:.95rem;color:#e6dccb;transition:max-height .5s ease,opacity .4s ease,margin .4s}
 .sv:hover img,.sv:focus-visible img,.sv.aberto img{transform:scale(1.07);filter:saturate(1.15)}
 .sv:hover::after,.sv:focus-visible::after,.sv.aberto::after{background:linear-gradient(0deg,#1c140df5 0%,#1c140dcc 55%,#1c140d40 100%)}
@@ -641,3 +633,6 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 @media (max-width:520px){.sv-grid{grid-auto-rows:150px}.sv.g{grid-row:span 2}.sv.a{grid-row:span 1}}
 .js .sobre-retrato.visto .serigrafia img,.sobre-retrato .serigrafia img{clip-path:inset(0 9% 0 0)}
 .js .sobre-retrato:not(.visto) .serigrafia img{clip-path:inset(100% 9% 0 0)}
+
+/* Projetos: fundo sutil de folhas desenhadas a traço */
+#projetos{background:var(--calcario) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%232F3A18' stroke-opacity='.07' stroke-width='1.4'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px}
