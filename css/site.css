@@ -684,3 +684,13 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .guias-sec h2{margin-bottom:2rem}
 .guias-sec a,.guias-sec a h3{color:var(--tinta)!important}
 .guias-sec a p{color:var(--tinta-2)!important}
+/* Menu: barra sólida verde */
+.topo,.topo.sobre-hero:not(.rolou):not(.menu-aberto){background:var(--folha);backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--calcario);border-bottom:1px solid #ffffff14}
+.topo .logo-e{display:none}.topo .logo-c{display:block}
+.topo .marca small{color:#c9d1b4}
+.topo .abre-menu{color:var(--calcario)}
+.topo .menu a:hover{text-decoration-color:var(--ipe)}
+.topo .btn{background:var(--ipe);color:var(--folha);border-color:var(--ipe)}
+.topo .btn:hover{background:#f0c955}
+@media (max-width:1180px){.topo .menu{background:var(--folha);color:var(--calcario);border-color:#ffffff14}.topo .menu a{border-color:#ffffff14}}
+.hero{margin-top:0!important;height:calc(100svh - 76px)!important}
