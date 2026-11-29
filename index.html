@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=37">
+<link rel="stylesheet" href="css/site.css?v=38">
 <link rel="preload" as="image" href="img/slide-bromelias.webp" media="(min-width:701px)">
 <link rel="preload" as="image" href="img/slide-bromelias-m.webp" media="(max-width:700px)">
 <script>try{if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
@@ -231,7 +231,7 @@
 <section class="destaque" id="destaque" aria-labelledby="t-dest">
   <div class="destaque-pin">
     <div class="destaque-foto">
-      <img src="img/destaque-casa.webp?v=37" srcset="img/destaque-casa-sm.webp?v=37 800w, img/destaque-casa.webp?v=37 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
+      <img src="img/destaque-casa.webp?v=38" srcset="img/destaque-casa-sm.webp?v=38 800w, img/destaque-casa.webp?v=38 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
     </div>
     <div class="wrap destaque-txt"><div class="destaque-caixa">
       <h2 id="t-dest">3.000 m² de jardim, do papel à grama.</h2>
@@ -336,14 +336,15 @@
 <section class="sec manut" id="manutencao" aria-labelledby="t-manut">
   <div class="wrap manut-grid">
     <div>
-      <h2 id="t-manut">Cuidado que continua</h2>
-      <p class="lead" style="margin-top:1.2rem">Manutenção de jardins em casas, condomínios e prédios de Londrina, com visitas programadas.</p>
+      <h2 id="t-manut">Precisa só de manutenção?</h2>
+      <p class="lead" style="margin-top:1.2rem">Também cuidamos de jardins que já existem: casas, condomínios e prédios de Londrina, com visitas programadas. Veja alguns que acompanhamos.</p>
       <ul class="lista-manut">
         <li><img src="img/manut-centro-1-sm.webp" alt="" loading="lazy" width="64" height="64"><div><b>Residência na região central</b><span>10 anos de manutenção, frente e fundos</span></div></li>
         <li><img src="img/manut-portal-sm.webp" alt="" loading="lazy" width="64" height="64"><div><b>Edifício Portal dos Jardins</b><span>Manutenção das áreas verdes do prédio</span></div></li>
         <li><img src="img/manut-condominio-1-sm.webp" alt="" loading="lazy" width="64" height="64"><div><b>Casa em condomínio fechado</b><span>Reforma dos canteiros e manutenção</span></div></li>
         <li><img src="img/manut-norte-sm.webp" alt="" loading="lazy" width="64" height="64"><div><b>Residência na zona norte</b><span>Manutenção de gramado e canteiros</span></div></li>
       </ul>
+      <a class="btn manut-cta" href="#orcamento" data-servico="Manutenção">Quero manutenção para o meu jardim</a>
     </div>
     <figure class="manut-foto"><img src="img/manut-centro-1.webp" alt="Jardim com gramado e arbustos podados em residência no centro de Londrina" loading="lazy" width="1200" height="1200"><figcaption>Residência na região central, 10 anos de manutenção</figcaption></figure>
   </div>
@@ -419,6 +420,17 @@
   </div>
 </section>
 
+<section class="sec guias-sec" aria-labelledby="t-guias" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-guias" style="margin-bottom:2rem;font-size:clamp(1.8rem,3vw,2.6rem)">Para ler antes de começar</h2>
+    <div class="guias">
+      <a class="guia" href="paisagismo-em-londrina.html"><h3>Paisagismo em Londrina</h3><p>Solo, clima e plantas que funcionam bem na cidade.</p></a>
+      <a class="guia" href="manutencao-de-jardim-londrina.html"><h3>Manutenção de jardim</h3><p>O que entra na manutenção e com que frequência fazer.</p></a>
+      <a class="guia" href="pomar-e-horta-em-casa.html"><h3>Pomar e horta em casa</h3><p>Como planejar frutíferas e temperos no quintal ou no condomínio.</p></a>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="duvidas" aria-labelledby="t-duv">
   <div class="wrap">
     <h2 id="t-duv" style="margin-bottom:2rem">Dúvidas comuns</h2>
@@ -433,6 +445,7 @@
 
 
 
+
 <dialog class="ficha" id="ficha"></dialog>
 
 
@@ -442,16 +455,6 @@
 
 
 
-<section class="sec" aria-labelledby="t-guias" style="padding-top:0">
-  <div class="wrap">
-    <h2 id="t-guias" style="margin-bottom:2rem;font-size:clamp(1.8rem,3vw,2.6rem)">Para ler antes de começar</h2>
-    <div class="guias">
-      <a class="guia" href="paisagismo-em-londrina.html"><h3>Paisagismo em Londrina</h3><p>Solo, clima e plantas que funcionam bem na cidade.</p></a>
-      <a class="guia" href="manutencao-de-jardim-londrina.html"><h3>Manutenção de jardim</h3><p>O que entra na manutenção e com que frequência fazer.</p></a>
-      <a class="guia" href="pomar-e-horta-em-casa.html"><h3>Pomar e horta em casa</h3><p>Como planejar frutíferas e temperos no quintal ou no condomínio.</p></a>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -492,6 +495,6 @@
   <ol class="trep-folhas"></ol>
 </nav>
 <div class="beija-flor" aria-hidden="true"><svg viewBox="0 0 120 80"><g class="bf-corpo"><path class="bf-cauda" d="M30 44L4 54 8 46 2 40 30 38Z"/><ellipse class="bf-tronco" cx="48" cy="42" rx="22" ry="11" transform="rotate(-12 48 42)"/><circle class="bf-cabeca" cx="70" cy="33" r="9"/><path class="bf-bico" d="M78 31L116 25 79 35Z"/><circle class="bf-olho" cx="73" cy="31" r="1.6"/><path class="bf-gola" d="M64 38q6 6 12 0q-4 8-12 0Z"/></g><g class="bf-asa"><path d="M50 36C44 14 52 2 70 0 64 12 60 24 54 38Z"/></g></svg></div>
-<script src="js/site.js?v=37"></script>
+<script src="js/site.js?v=38"></script>
 </body>
 </html>

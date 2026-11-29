@@ -645,7 +645,7 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 
 .ipes-pin{height:66vh;height:66svh;top:17vh;overflow:visible}
 #duvidas{background:var(--fundo)}
-#antes-e-depois{background:var(--folha);color:var(--calcario)}
+#antes-e-depois,#manutencao{background:var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23F0F1EA' stroke-opacity='.06' stroke-width='1.4'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px;color:var(--calcario)}
 #antes-e-depois .sec-cab p,#antes-e-depois p{color:#dfe3d2}
 .proj figcaption{background:var(--folha);color:var(--calcario)}
 .proj figcaption h3{color:#fff}
@@ -657,3 +657,21 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .rv-p{opacity:0;transform:translateY(14px);transition:opacity .8s ease .35s,transform .8s cubic-bezier(.2,.8,.2,1) .35s}
 .rv-p.visto{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv .w>span,.rv-p{transform:none;opacity:1;transition:none}}
+
+#antes-e-depois .ad-tabs button{color:#cfd6bd;border-color:#ffffff26}
+#antes-e-depois .ad-tabs button[aria-selected="true"]{color:#fff;border-color:var(--ipe)}
+#antes-e-depois h2,#manutencao h2{color:#fff}
+#manutencao p,#manutencao .lista-manut span{color:#dfe3d2}
+#manutencao .lista-manut b{color:#fff}
+.manut-cta{margin-top:1.8rem;display:inline-flex}
+/* 3.000 m²: já aberto */
+.destaque{--p:1!important;height:auto!important}
+.destaque-pin{position:relative!important}
+/* Orçamento e guias em verde, dúvidas em areia no fim */
+#orcamento{background:var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23F0F1EA' stroke-opacity='.06' stroke-width='1.4'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px;color:var(--calcario)}
+#orcamento h2{color:#fff}
+#orcamento p,#orcamento li,#orcamento legend,#orcamento label,#orcamento span{color:#e6ead9}
+#orcamento a{color:var(--ipe)}
+#orcamento input,#orcamento select,#orcamento textarea{color:var(--tinta)}
+.guias-sec{background:#26300f!important;color:var(--calcario)}
+.guias-sec h2{color:#fff}
