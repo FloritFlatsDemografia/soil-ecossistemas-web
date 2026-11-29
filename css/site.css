@@ -639,3 +639,5 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .sv-cta{margin-top:1.6rem;color:#e6dccb}.sv-cta a{color:var(--ipe)}
 @media (max-width:900px){.sv-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.sv.l{grid-column:span 2}}
 @media (max-width:520px){.sv-grid{grid-auto-rows:150px}.sv.g{grid-row:span 2}.sv.a{grid-row:span 1}}
+.js .sobre-retrato.visto .serigrafia img,.sobre-retrato .serigrafia img{clip-path:inset(0 9% 0 0)}
+.js .sobre-retrato:not(.visto) .serigrafia img{clip-path:inset(100% 9% 0 0)}
