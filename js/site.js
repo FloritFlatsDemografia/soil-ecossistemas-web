@@ -144,12 +144,13 @@ if (grade) {
         </div>
         <figcaption><h3>${p.titulo}</h3><span>${CATS[p.cat]}</span></figcaption>
       </figure>
-    </button>`).join('');
+    </button>`).join('') + `<a class="proj-cta" href="#orcamento"><h3>O próximo jardim pode ser o seu.</h3><p>Conte o que você imagina e mande fotos do espaço.</p><span>Pedir orçamento</span></a>`;
 
   $$('.filtros button').forEach(b => b.addEventListener('click', () => {
     $$('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
     const c = b.dataset.f;
     $$('.proj', grade).forEach(el => el.hidden = !(c === 'todos' || el.dataset.cat === c));
+    const cta = $('.proj-cta', grade); if (cta) cta.hidden = c !== 'todos';
   }));
 
   const dlg = $('#ficha');
@@ -311,6 +312,10 @@ const naTela = (el, cb, opt) => { const io = new IntersectionObserver(es => es.f
   addEventListener('resize', upd); upd();
 })();
 
+// Foto pequena em cada serviço
+['terreno-projeto','floreira-1','manut-centro-1','pomar-2','arborizacao-1','coroamento-1','manut-condominio-1','oriental-1','oliveiras-1','terreno-1'].forEach((f, i) => {
+  const s = $$('.servico')[i]; if (s) s.insertAdjacentHTML('beforeend', `<img class="mini" src="img/${f}-sm.webp" alt="" loading="lazy" width="84" height="84">`);
+});
 // Ícones dos serviços se redesenham ao passar o mouse
 $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
 
@@ -372,7 +377,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
   const fixo = calmo;
   const upd = () => {
     const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
-    let q = fixo ? 1 : Math.min(1, Math.max(0, -r.top / (total * .82)));
+    let q = fixo ? 1 : Math.min(1, Math.max(0, (innerHeight * .55 - r.top) / (total * .82 + innerHeight * .55)));
     sec.style.setProperty('--q', q.toFixed(4));
     if (num) num.textContent = Math.round(260 * Math.min(1, Math.max(0, (q - .04) / .84)));
     window.__florada = Math.min(1, Math.max(0, (q - .86) / .12));
@@ -412,8 +417,8 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
     ];
     bf.animate(k, { duration: 6500, easing: 'ease-in-out' }).onfinish = () => { bf.style.opacity = 0; agenda(); };
   };
-  const agenda = () => setTimeout(voa, 30000 + Math.random() * 25000);
-  setTimeout(voa, 14000);
+  const agenda = () => setTimeout(voa, 90000 + Math.random() * 60000);
+  setTimeout(voa, 45000);
 })();
 
 // Trepadeira: cresce com a página; cada folha leva a uma seção
@@ -453,6 +458,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
     $$('.l', jv).forEach(g => g.classList.toggle('on', marc.some(k => g.classList.contains('l-' + k))));
     const im = form.elements.imovel.value, ar = form.elements.area.value;
     jv.dataset.imovel = IM[im] || '';
+    jv.classList.toggle('tem', marc.length > 0);
     jv.style.setProperty('--esc', ESC[ar] || .92);
     const partes = marc.map(k => NOMES[k]);
     leg.textContent = partes.length || im || ar
