@@ -676,3 +676,5 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .guias-sec{background:#26300f!important;color:var(--calcario)}
 .guias-sec h2{color:#fff}
 .manut-cta{background:var(--ipe);color:var(--tinta)}.manut-cta:hover{background:#f0c955}
+#orcamento .orc,#orcamento .orc p,#orcamento .orc span,#orcamento .orc label,#orcamento .orc legend{color:var(--tinta)}
+#orcamento .contatos span,#orcamento .contatos small{color:#b9c3a3}
