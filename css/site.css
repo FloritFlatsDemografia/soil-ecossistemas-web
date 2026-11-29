@@ -643,7 +643,7 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 /* Sem zonas brancas: seções claras alternam areia e sálvia */
 .guias-sec,section[aria-labelledby="t-guias"]{background:var(--fundo-2)}
 
-.ipes-pin{height:62vh;height:62svh;top:19vh}
+.ipes-pin{height:66vh;height:66svh;top:17vh;overflow:visible}
 #duvidas{background:var(--fundo)}
 #antes-e-depois{background:var(--folha);color:var(--calcario)}
 #antes-e-depois .sec-cab p,#antes-e-depois p{color:#dfe3d2}
