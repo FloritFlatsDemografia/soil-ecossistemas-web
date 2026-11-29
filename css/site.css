@@ -519,11 +519,14 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .wa{position:fixed;right:1.1rem;bottom:1.1rem;z-index:40;width:60px;height:60px;border-radius:50%;background:#2f7d45;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #2a231855}
 .wa svg{width:30px;height:30px}
 .wa:hover{background:#25643a}
-.wa svg{overflow:visible}
-.wa .folha-wa{transform-box:fill-box;transform-origin:0% 100%;transform:scale(0);animation:folha-nasce 1.4s cubic-bezier(.3,1.4,.5,1) 1.5s forwards,folha-balanca 12s ease-in-out 4s infinite}
-@keyframes folha-nasce{to{transform:scale(1)}}
-@keyframes folha-balanca{0%,85%,100%{transform:scale(1) rotate(0)}89%{transform:scale(1) rotate(-14deg)}93%{transform:scale(1) rotate(9deg)}97%{transform:scale(1) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.wa .folha-wa{animation:none;transform:none}}
+.wa .enred{position:absolute;left:-30px;top:-30px;width:120px;height:120px;overflow:visible;pointer-events:none}
+.wa .ramo{fill:none;stroke:#3f8a3a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-in}
+.wa .r2,.wa .r3{stroke-width:1.6}
+.wa .fls path{fill:#6fae4b;transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .25s ease-in}
+.wa:hover .ramo,.wa:focus-visible .ramo{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.4,.1,.3,1)}
+.wa:hover .r2,.wa:hover .r3,.wa:focus-visible .r2,.wa:focus-visible .r3{transition-delay:.6s}
+.wa:hover .fls path,.wa:focus-visible .fls path{transform:scale(1);transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--d)}
+@media (prefers-reduced-motion:reduce){.wa .ramo,.wa .fls path{transition:none!important}}
 
 /* Páginas de guia */
 .artigo{padding:clamp(2.5rem,6vw,5rem) 0}
