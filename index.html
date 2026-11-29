@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=30">
 <link rel="preload" as="image" href="img/slide-bromelias.webp" media="(min-width:701px)">
 <link rel="preload" as="image" href="img/slide-bromelias-m.webp" media="(max-width:700px)">
 <script>try{if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
@@ -145,21 +145,19 @@
 </section>
 
 <div class="perfil" id="como-trabalhamos">
+<div class="corte-solo" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="terra" d="M0 40C120 22 220 58 360 44S600 14 760 36s300 30 440 8 200 10 240 4V160H0Z"/><g class="raizes"><path pathLength="1" d="M300 48C298 80 310 104 296 150"/><path pathLength="1" d="M298 86C280 98 270 112 262 136"/><path pathLength="1" d="M720 34C724 70 712 96 726 156"/><path pathLength="1" d="M722 80C744 92 752 110 764 130"/><path pathLength="1" d="M1130 42C1128 74 1140 100 1126 152"/><path pathLength="1" d="M1128 90C1110 104 1104 118 1094 140"/></g></svg></div>
+
   <section class="horizonte perfil-intro" aria-labelledby="t-metodo">
     <div class="wrap">
-      <h2 id="t-metodo">Do solo à folha</h2>
-      <p>Antes de escolher a planta, a gente olha para o que está embaixo dela. Cada jardim passa por quatro etapas, da terra até a última folha.</p>
+      <p class="ponte">Tudo o que você viu aí em cima começou aqui embaixo.</p>
+      <h2 id="t-metodo">Antes da primeira muda</h2>
+      <p>Quatro etapas, da terra roxa até a última folha. A gente olha para o que está embaixo antes de escolher o que vai crescer em cima.</p>
     </div>
   </section>
   <div class="camadas">
     <section class="horizonte camada camada-leo" aria-labelledby="t-p1">
     <div class="camada-foto"><img src="img/terreno-4.webp" alt="Vista aérea de uma casa com o terreno sendo preparado para o paisagismo" loading="lazy" width="1080" height="1440"></div>
     <div class="camada-txt">
-      <figure class="serigrafia" aria-label="Retrato de Leonardo Mendes, engenheiro agrônomo">
-        <img class="s2" src="img/leo-c2.png" alt="" width="795" height="872" loading="lazy">
-        <img class="s3" src="img/leo-c3.png" alt="Retrato em serigrafia de Leonardo Mendes" width="795" height="872" loading="lazy">
-        <figcaption>Leonardo Mendes<br><small>engenheiro agrônomo · CREA-PR 169381/D</small></figcaption>
-      </figure>
       <div class="leo-txt">
 
       <span class="num" aria-hidden="true">1</span>
@@ -201,7 +199,7 @@
 <section class="destaque" id="destaque" aria-labelledby="t-dest">
   <div class="destaque-pin">
     <div class="destaque-foto">
-      <img src="img/destaque-casa.webp?v=29" srcset="img/destaque-casa-sm.webp?v=29 800w, img/destaque-casa.webp?v=29 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
+      <img src="img/destaque-casa.webp?v=30" srcset="img/destaque-casa-sm.webp?v=30 800w, img/destaque-casa.webp?v=30 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
     </div>
     <div class="wrap destaque-txt"><div class="destaque-caixa">
       <h2 id="t-dest">3.000 m² de jardim, do papel à grama.</h2>
@@ -211,6 +209,32 @@
       </ul>
       <button class="btn btn-terra" type="button" data-abre="terreno-3000">Ver o projeto completo</button>
     </div></div>
+  </div>
+</section>
+
+<section class="sec antes-depois-sec" id="antes-e-depois" aria-labelledby="t-ad">
+  <div class="wrap ad-grid">
+    <div class="ad-lado">
+      <h2 id="t-ad">Antes e depois</h2>
+      <p class="lead">Arraste a linha para ver como o espaço estava e como ficou.</p>
+      <div class="ad-tabs" role="tablist" aria-label="Escolha o antes e depois">
+        <button type="button" role="tab" aria-selected="true" data-par="garagem" data-legenda="Floreira vazia da garagem plantada com agapantos e trepadeira para o pergolado.">Floreira da garagem</button>
+        <button type="button" role="tab" aria-selected="false" data-par="entrada" data-legenda="Terra exposta junto ao portão virou um canteiro de pedrisco com palmeira em destaque.">Entrada com palmeira</button>
+        <button type="button" role="tab" aria-selected="false" data-par="faixa" data-legenda="Faixa de terra ao longo da cerca viva coberta com pedrisco: sem barro e sem mato.">Faixa junto à cerca viva</button>
+        
+      </div>
+      <p class="ad-legenda" aria-live="polite">Floreira vazia da garagem plantada com agapantos e trepadeira para o pergolado.</p>
+    </div>
+    <div class="ad" style="--p:50%;--pv:50">
+      <img class="ad-depois" src="img/depois-garagem.webp" alt="Depois: floreira da garagem plantada com agapantos" width="1000" height="1000">
+      <img class="ad-antes" src="img/antes-garagem.webp" alt="Antes: floreira vazia na garagem" width="1000" height="1000">
+      <span class="ad-rot ad-rot-a">Antes</span><span class="ad-rot ad-rot-d">Depois</span>
+      <span class="ad-linha" aria-hidden="true">
+        <i class="broto" style="--t:.15;top:12%"></i><i class="broto e" style="--t:.3;top:26%"></i><i class="broto" style="--t:.45;top:40%"></i><i class="broto e" style="--t:.6;top:64%"></i><i class="broto" style="--t:.72;top:78%"></i><i class="broto e" style="--t:.85;top:90%"></i>
+        <span class="ad-folha"><svg viewBox="0 0 40 40"><path d="M20 4C30 10 34 20 30 30 26 36 14 36 10 30 6 20 10 10 20 4Z"/><path d="M20 8V34M20 16l-6 5M20 16l6 5M20 24l-6 5M20 24l6 5" class="nerv"/></svg></span>
+      </span>
+      <input class="ad-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+    </div>
   </div>
 </section>
 
@@ -230,7 +254,6 @@
     <div class="projetos" id="grade-projetos"></div>
   </div>
 </section>
-<dialog class="ficha" id="ficha"></dialog>
 
 <section class="ipes" id="arvores" aria-labelledby="t-ipes">
   <div class="ipes-pin">
@@ -278,32 +301,6 @@
   </div>
 </section>
 
-<section class="sec antes-depois-sec" id="antes-e-depois" aria-labelledby="t-ad">
-  <div class="wrap ad-grid">
-    <div class="ad-lado">
-      <h2 id="t-ad">Antes e depois</h2>
-      <p class="lead">Arraste a linha para ver como o espaço estava e como ficou.</p>
-      <div class="ad-tabs" role="tablist" aria-label="Escolha o antes e depois">
-        <button type="button" role="tab" aria-selected="true" data-par="garagem" data-legenda="Floreira vazia da garagem plantada com agapantos e trepadeira para o pergolado.">Floreira da garagem</button>
-        <button type="button" role="tab" aria-selected="false" data-par="entrada" data-legenda="Terra exposta junto ao portão virou um canteiro de pedrisco com palmeira em destaque.">Entrada com palmeira</button>
-        <button type="button" role="tab" aria-selected="false" data-par="faixa" data-legenda="Faixa de terra ao longo da cerca viva coberta com pedrisco: sem barro e sem mato.">Faixa junto à cerca viva</button>
-        
-      </div>
-      <p class="ad-legenda" aria-live="polite">Floreira vazia da garagem plantada com agapantos e trepadeira para o pergolado.</p>
-    </div>
-    <div class="ad" style="--p:50%;--pv:50">
-      <img class="ad-depois" src="img/depois-garagem.webp" alt="Depois: floreira da garagem plantada com agapantos" width="1000" height="1000">
-      <img class="ad-antes" src="img/antes-garagem.webp" alt="Antes: floreira vazia na garagem" width="1000" height="1000">
-      <span class="ad-rot ad-rot-a">Antes</span><span class="ad-rot ad-rot-d">Depois</span>
-      <span class="ad-linha" aria-hidden="true">
-        <i class="broto" style="--t:.15;top:12%"></i><i class="broto e" style="--t:.3;top:26%"></i><i class="broto" style="--t:.45;top:40%"></i><i class="broto e" style="--t:.6;top:64%"></i><i class="broto" style="--t:.72;top:78%"></i><i class="broto e" style="--t:.85;top:90%"></i>
-        <span class="ad-folha"><svg viewBox="0 0 40 40"><path d="M20 4C30 10 34 20 30 30 26 36 14 36 10 30 6 20 10 10 20 4Z"/><path d="M20 8V34M20 16l-6 5M20 16l6 5M20 24l-6 5M20 24l6 5" class="nerv"/></svg></span>
-      </span>
-      <input class="ad-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
-    </div>
-  </div>
-</section>
-
 <section class="sec manut" id="manutencao" aria-labelledby="t-manut">
   <div class="wrap manut-grid">
     <div>
@@ -326,28 +323,19 @@
       <h2 id="t-serv">O que fazemos</h2>
       <p>Do vaso na varanda ao loteamento inteiro.</p>
     </div>
-    <div class="servicos">
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="22" height="22" rx="2"/><path d="M5 16h10V5M15 16v11M21 10a3 3 0 1 1 0 .1"/></svg><div><h3>Projeto paisagístico</h3><p>Desenho do jardim e escolha das espécies para o seu espaço, com a lista completa de plantas.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 28V14M16 18c-5 0-8-3-8-8 5 0 8 3 8 8zM16 14c0-5 3-8 8-8 0 5-3 8-8 8z"/><path d="M6 28h20"/></svg><div><h3>Implantação de jardins</h3><p>Preparo do solo, plantio, gramado, irrigação por gotejamento e acabamento.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 26l10-10M14 8l10 10-4 4L10 12z"/><path d="M22 6l4 4"/></svg><div><h3>Manutenção e jardinagem</h3><p>Poda, adubação, roçagem, limpeza e coroamento em visitas programadas.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="19" r="8"/><path d="M16 11c0-3 2-5 5-6M16 11c-1-2-3-3-5-3"/></svg><div><h3>Pomares e hortas</h3><p>Frutíferas, temperos e hortaliças em casa ou no condomínio.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="11" r="7"/><path d="M16 18v10M11 28h10"/></svg><div><h3>Arborização</h3><p>Plantio de árvores em calçadas, loteamentos e terrenos, com espécies nativas e ornamentais.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 4c4 6 7 9 7 14a7 7 0 0 1-14 0c0-5 3-8 7-14z"/></svg><div><h3>Adubação e correção do solo</h3><p>Nutrição de plantas é a formação do Leonardo: o adubo certo, na dose certa.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 26c2-6 4-10 4-16M14 26c1-5 2-9 2-14M22 26c0-4 1-8 4-12"/><path d="M4 26h24"/></svg><div><h3>Controle de pragas e daninhas</h3><p>Diagnóstico e controle de pragas, doenças e plantas invasoras no gramado e nos canteiros.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c3-3 5-3 8 0s5 3 8 0 5-3 8 0M4 24c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg><div><h3>Lagos ornamentais</h3><p>Lagos e espelhos d'água integrados ao jardim.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 26h22M8 26V14l8-6 8 6v12"/><path d="M13 26v-7h6v7"/></svg><div><h3>Assessoria agrícola</h3><p>Orientação técnica para chácaras, sítios e produção.</p></div></div>
-      <div class="servico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 24h24M7 24V12M13 24V9M19 24V12M25 24V8"/></svg><div><h3>Roçagem</h3><p>Limpeza de terrenos, lotes e áreas grandes.</p></div></div>
-    </div>
+    <div class="sv-grid"><article class="sv g" tabindex="0"><img src="img/terreno-projeto.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">01</span><h3>Projeto paisagístico</h3><p>Desenho do jardim e escolha das espécies, com a lista completa de plantas.</p></div></article><article class="sv " tabindex="0"><img src="img/floreira-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">02</span><h3>Implantação de jardins</h3><p>Preparo do solo, plantio, gramado, gotejamento e acabamento.</p></div></article><article class="sv " tabindex="0"><img src="img/manut-centro-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">03</span><h3>Manutenção e jardinagem</h3><p>Poda, adubação, roçagem, limpeza e coroamento em visitas programadas.</p></div></article><article class="sv a" tabindex="0"><img src="img/pomar-2.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">04</span><h3>Pomares e hortas</h3><p>Frutíferas, temperos e hortaliças em casa ou no condomínio.</p></div></article><article class="sv a" tabindex="0"><img src="img/arborizacao-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">05</span><h3>Arborização</h3><p>Árvores em calçadas, loteamentos e terrenos, nativas e ornamentais.</p></div></article><article class="sv l" tabindex="0"><img src="img/coroamento-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">06</span><h3>Adubação e correção do solo</h3><p>A formação do Leonardo: o adubo certo, na dose certa.</p></div></article><article class="sv " tabindex="0"><img src="img/manut-condominio-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">07</span><h3>Controle de pragas e daninhas</h3><p>Diagnóstico e controle de pragas, doenças e invasoras.</p></div></article><article class="sv " tabindex="0"><img src="img/oriental-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">08</span><h3>Lagos ornamentais</h3><p>Lagos e espelhos d’água integrados ao jardim.</p></div></article><article class="sv " tabindex="0"><img src="img/oliveiras-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">09</span><h3>Assessoria agrícola</h3><p>Orientação técnica para chácaras, sítios e produção.</p></div></article><article class="sv " tabindex="0"><img src="img/terreno-1.webp" alt="" loading="lazy"><div class="sv-txt"><span class="sv-n">10</span><h3>Roçagem</h3><p>Limpeza de terrenos, lotes e áreas grandes.</p></div></article></div>
+<p class="sv-cta">Não achou o que precisa? <a href="#orcamento">Conte para a gente</a>.</p>
   </div>
 </section>
 
 <section class="sec sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="folhas-fundo" aria-hidden="true"><span class="f1"><svg viewBox="0 0 200 220"><path class="lamina" d="M100 212C40 192 2 142 6 86 10 36 56 4 100 26 144 4 190 36 194 86 198 142 160 192 100 212Z"/><path class="corte" d="M100 210V34M10 92l62 16M16 140l58-2M44 180l40-20M190 92l-62 16M184 140l-58-2M156 180l-40-20"/><g class="furo"><ellipse cx="78" cy="78" rx="7" ry="11"/><ellipse cx="122" cy="78" rx="7" ry="11"/><ellipse cx="74" cy="120" rx="6" ry="9"/><ellipse cx="126" cy="120" rx="6" ry="9"/></g></svg></span><span class="f2"><svg viewBox="0 0 200 220"><path class="lamina" d="M100 212C40 192 2 142 6 86 10 36 56 4 100 26 144 4 190 36 194 86 198 142 160 192 100 212Z"/><path class="corte" d="M100 210V34M10 92l62 16M16 140l58-2M44 180l40-20M190 92l-62 16M184 140l-58-2M156 180l-40-20"/><g class="furo"><ellipse cx="78" cy="78" rx="7" ry="11"/><ellipse cx="122" cy="78" rx="7" ry="11"/><ellipse cx="74" cy="120" rx="6" ry="9"/><ellipse cx="126" cy="120" rx="6" ry="9"/></g></svg></span><span class="f3"><svg viewBox="0 0 200 220"><path class="lamina" d="M100 212C40 192 2 142 6 86 10 36 56 4 100 26 144 4 190 36 194 86 198 142 160 192 100 212Z"/><path class="corte" d="M100 210V34M10 92l62 16M16 140l58-2M44 180l40-20M190 92l-62 16M184 140l-58-2M156 180l-40-20"/><g class="furo"><ellipse cx="78" cy="78" rx="7" ry="11"/><ellipse cx="122" cy="78" rx="7" ry="11"/><ellipse cx="74" cy="120" rx="6" ry="9"/><ellipse cx="126" cy="120" rx="6" ry="9"/></g></svg></span></div>
   <div class="wrap sobre-grid">
-    <div class="sobre-fotos">
-      <img src="img/oliveiras-2-sm.webp" alt="Oliveira adulta recém-plantada junto à grade" loading="lazy" width="600" height="800">
-      <img src="img/coroamento-2-sm.webp" alt="Coroamento com pedrisco e borda ao redor de uma palmeira" loading="lazy" width="600" height="600">
-    </div>
+    <div class="sobre-retrato"><figure class="serigrafia" aria-label="Retrato de Leonardo Mendes, engenheiro agrônomo">
+        <img class="s2" src="img/leo-c2.png" alt="" width="795" height="872" loading="lazy">
+        <img class="s3" src="img/leo-c3.png" alt="Retrato em serigrafia de Leonardo Mendes" width="795" height="872" loading="lazy">
+        <figcaption>Leonardo Mendes<br><small>engenheiro agrônomo · CREA-PR 169381/D</small></figcaption>
+      </figure></div>
     <div>
       <h2 id="t-sobre">Quem cuida do seu jardim</h2>
       <p>Sou Leonardo Mendes, engenheiro agrônomo formado há 8 anos. Passei toda a carreira na área de nutrição de plantas, entendendo como cada espécie cresce, adoece e se recupera.</p>
@@ -357,6 +345,18 @@
         <figcaption>Cliente de Londrina, depois da implantação do jardim</figcaption>
       </figure>
       <div class="selo"><img src="img/logo-claro.png" alt="" width="56" height="75"><span>Soil Ecossistemas Paisagismo<br>Transformando espaços, cultivando vida.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas" aria-labelledby="t-duv">
+  <div class="wrap">
+    <h2 id="t-duv" style="margin-bottom:2rem">Dúvidas comuns</h2>
+    <div class="duvidas">
+      <details><summary>Vocês fazem só manutenção, sem projeto novo?</summary><p>Sim. Atendemos jardins que já existem, em casas, condomínios e prédios, com visitas programadas de poda, adubação, roçagem e controle de pragas e plantas daninhas.</p></details>
+      <details><summary>Qual a diferença de ter um engenheiro agrônomo cuidando do jardim?</summary><p>O jardim é avaliado pelo solo e pela saúde das plantas, não só pela aparência. Isso ajuda a escolher espécies que se adaptam ao local, a adubar na medida certa e a identificar pragas e doenças antes que se espalhem.</p></details>
+      <details><summary>Quero um jardim que dê pouco trabalho. Dá?</summary><p>Dá. Com plantas resistentes, cobertura de solo com pedras ou casca de pinus e irrigação por gotejamento, o jardim precisa de bem menos cuidado. Veja o projeto “Jardim de baixa manutenção” acima.</p></details>
+      <details><summary>Como funciona o orçamento?</summary><p>Mande uma mensagem pelo WhatsApp contando o que você precisa e, se puder, fotos do local. A partir daí o Leonardo combina com você os próximos passos.</p></details>
     </div>
   </div>
 </section>
@@ -428,17 +428,16 @@
   </div>
 </section>
 
-<section class="sec" id="duvidas" aria-labelledby="t-duv" style="padding-top:0">
-  <div class="wrap">
-    <h2 id="t-duv" style="margin-bottom:2rem">Dúvidas comuns</h2>
-    <div class="duvidas">
-      <details><summary>Vocês fazem só manutenção, sem projeto novo?</summary><p>Sim. Atendemos jardins que já existem, em casas, condomínios e prédios, com visitas programadas de poda, adubação, roçagem e controle de pragas e plantas daninhas.</p></details>
-      <details><summary>Qual a diferença de ter um engenheiro agrônomo cuidando do jardim?</summary><p>O jardim é avaliado pelo solo e pela saúde das plantas, não só pela aparência. Isso ajuda a escolher espécies que se adaptam ao local, a adubar na medida certa e a identificar pragas e doenças antes que se espalhem.</p></details>
-      <details><summary>Quero um jardim que dê pouco trabalho. Dá?</summary><p>Dá. Com plantas resistentes, cobertura de solo com pedras ou casca de pinus e irrigação por gotejamento, o jardim precisa de bem menos cuidado. Veja o projeto “Jardim de baixa manutenção” acima.</p></details>
-      <details><summary>Como funciona o orçamento?</summary><p>Mande uma mensagem pelo WhatsApp contando o que você precisa e, se puder, fotos do local. A partir daí o Leonardo combina com você os próximos passos.</p></details>
-    </div>
-  </div>
-</section>
+
+
+<dialog class="ficha" id="ficha"></dialog>
+
+
+
+
+
+
+
 
 <section class="sec" aria-labelledby="t-guias" style="padding-top:0">
   <div class="wrap">
@@ -490,6 +489,6 @@
   <ol class="trep-folhas"></ol>
 </nav>
 <div class="beija-flor" aria-hidden="true"><svg viewBox="0 0 120 80"><g class="bf-corpo"><path class="bf-cauda" d="M30 44L4 54 8 46 2 40 30 38Z"/><ellipse class="bf-tronco" cx="48" cy="42" rx="22" ry="11" transform="rotate(-12 48 42)"/><circle class="bf-cabeca" cx="70" cy="33" r="9"/><path class="bf-bico" d="M78 31L116 25 79 35Z"/><circle class="bf-olho" cx="73" cy="31" r="1.6"/><path class="bf-gola" d="M64 38q6 6 12 0q-4 8-12 0Z"/></g><g class="bf-asa"><path d="M50 36C44 14 52 2 70 0 64 12 60 24 54 38Z"/></g></svg></div>
-<script src="js/site.js?v=29"></script>
+<script src="js/site.js?v=30"></script>
 </body>
 </html>

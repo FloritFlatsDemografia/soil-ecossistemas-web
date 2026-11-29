@@ -313,9 +313,7 @@ const naTela = (el, cb, opt) => { const io = new IntersectionObserver(es => es.f
 })();
 
 // Foto pequena em cada serviço
-['terreno-projeto','floreira-1','manut-centro-1','pomar-2','arborizacao-1','coroamento-1','manut-condominio-1','oriental-1','oliveiras-1','terreno-1'].forEach((f, i) => {
-  const s = $$('.servico')[i]; if (s) s.insertAdjacentHTML('beforeend', `<img class="mini" src="img/${f}-sm.webp" alt="" loading="lazy" width="84" height="84">`);
-});
+
 // Ícones dos serviços se redesenham ao passar o mouse
 $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
 
@@ -424,7 +422,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
 // Trepadeira: cresce com a página; cada folha leva a uma seção
 (() => {
   const nav = $('.trepadeira'); if (!nav) return;
-  const SEC = [['inicio','Início'],['como-trabalhamos','Como trabalhamos'],['destaque','Projeto em destaque'],['projetos','Projetos'],['arvores','260 árvores'],['antes-e-depois','Antes e depois'],['manutencao','Manutenção'],['servicos','Serviços'],['sobre','Quem cuida'],['orcamento','Orçamento']]
+  const SEC = [['inicio','Semente · início'],['como-trabalhamos','Raiz · como trabalhamos'],['destaque','Fruto · resultados'],['projetos','Copa · projetos'],['manutencao','Cuidado · manutenção'],['servicos','Cuidado · serviços'],['sobre','Quem planta'],['orcamento','Seu jardim · orçamento']]
     .map(([id, nome]) => [document.getElementById(id), nome]).filter(([el]) => el);
   const ol = $('.trep-folhas', nav);
   const total = () => document.documentElement.scrollHeight - innerHeight;
@@ -538,3 +536,9 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
 })();
 
 const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
+
+// Serviços: toque no celular abre a descrição
+$$('.sv').forEach(t => t.addEventListener('click', () => { const o = t.classList.contains('aberto'); $$('.sv.aberto').forEach(x => x.classList.remove('aberto')); if (!o) t.classList.add('aberto'); }));
+// Revela raízes da transição e o retrato
+(() => { const els = $$('.corte-solo, .sobre-retrato'); if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('visto'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.3}); els.forEach(e => io.observe(e)); })();

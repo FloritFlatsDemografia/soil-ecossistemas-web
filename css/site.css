@@ -253,9 +253,9 @@ p{margin:0 0 1em;max-width:62ch}
 .leo-txt .num{font-size:clamp(5rem,9vw,8rem);margin-bottom:.6rem}
 @media (prefers-reduced-motion:no-preference){
   .js .serigrafia img{opacity:0;clip-path:inset(100% 0 0 0)}
-  .js .camada.visto .serigrafia img{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .6s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1)}
-  .js .camada.visto .serigrafia .s2{transition-delay:.45s}
-  .js .camada.visto .serigrafia .s3{transition-delay:.9s}
+  .js .visto .serigrafia img{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .6s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1)}
+  .js .visto .serigrafia .s2{transition-delay:.45s}
+  .js .visto .serigrafia .s3{transition-delay:.9s}
 }
 @media (max-width:860px){.serigrafia{margin:3.5rem auto 0;width:min(100%,420px)}}
 
@@ -604,3 +604,38 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 /* Zona de atendimento */
 .rodape .zona{grid-column:1/-1;display:flex;align-items:center;gap:.7rem;color:#e3dccb}
 .rodape .zona svg{width:22px;height:22px;fill:none;stroke:var(--ipe);stroke-width:1.8}
+
+/* Transição: a foto do topo afunda na terra */
+.corte-solo{position:relative;margin-top:-90px;height:160px;z-index:2;pointer-events:none}
+.corte-solo svg{width:100%;height:100%;display:block}
+.corte-solo .terra{fill:var(--h-o)}
+.corte-solo .raizes path{fill:none;stroke:#7a5a3a;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.corte-solo.visto .raizes path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.6,.2,1)}
+.corte-solo.visto .raizes path:nth-child(even){transition-delay:.8s}
+.perfil-intro{padding-top:clamp(1.5rem,4vw,3rem)}
+.perfil-intro .ponte{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--ipe);margin:0 0 1.2rem;max-width:none}
+@media (prefers-reduced-motion:reduce){.corte-solo .raizes path{stroke-dashoffset:0}}
+.camada-leo .camada-txt{justify-content:center}
+
+/* Quem planta: retrato no lugar das fotos */
+.sobre-retrato .serigrafia{margin:3.5rem auto 0}
+.sobre .serigrafia::after{background:linear-gradient(0deg,var(--folha) 5%,#2f3a1800)}
+
+/* Serviços em mosaico de fotos */
+.sv-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(190px,18vw,250px);gap:.8rem}
+.sv{position:relative;overflow:hidden;border-radius:var(--r);background:#1c140d;cursor:pointer;isolation:isolate;outline-offset:3px}
+.sv.g{grid-column:span 2;grid-row:span 2}.sv.l{grid-column:span 2}.sv.a{grid-row:span 2}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.sv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1c140df2 0%,#1c140d99 35%,#1c140d10 70%);transition:background .5s}
+.sv-txt{position:absolute;inset:auto 0 0 0;padding:1.1rem 1.2rem 1.2rem;color:var(--calcario)}
+.sv-n{display:block;font-size:.8rem;color:var(--ipe);margin-bottom:.3rem;font-variant-numeric:tabular-nums}
+.sv h3{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.15;margin:0}
+.sv.g h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.sv p{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:.95rem;color:#e6dccb;transition:max-height .5s ease,opacity .4s ease,margin .4s}
+.sv:hover img,.sv:focus-visible img,.sv.aberto img{transform:scale(1.07);filter:saturate(1.15)}
+.sv:hover::after,.sv:focus-visible::after,.sv.aberto::after{background:linear-gradient(0deg,#1c140df5 0%,#1c140dcc 55%,#1c140d40 100%)}
+.sv:hover p,.sv:focus-visible p,.sv.aberto p{max-height:8em;opacity:1;margin-top:.5rem}
+.sv.g p{max-height:8em;opacity:1;margin-top:.6rem;font-size:1.05rem;max-width:38ch}
+.sv-cta{margin-top:1.6rem;color:#e6dccb}.sv-cta a{color:var(--ipe)}
+@media (max-width:900px){.sv-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.sv.l{grid-column:span 2}}
+@media (max-width:520px){.sv-grid{grid-auto-rows:150px}.sv.g{grid-row:span 2}.sv.a{grid-row:span 1}}
