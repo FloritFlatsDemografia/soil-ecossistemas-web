@@ -722,3 +722,8 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 @keyframes cai{0%,40%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-10px,30px) rotate(-60deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.num-ico *{animation:none!important}}
 .camada .num .num-ico{-webkit-text-stroke:0;vertical-align:middle;width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);margin-left:1.2rem}
+/* Capa: imagem fixa provisória */
+.hero{background:#1d2316 url(../img/hero-fixa.webp) center/cover no-repeat}
+.hero .slides,.hero [aria-label="Jardins feitos pela Soil Ecossistemas"]>*,.hero [aria-label="Escolher foto"],.hero .legenda,.hero [aria-label="Escolher foto"]~p:not(.credencial){display:none!important}
+.hero [aria-label="Jardins feitos pela Soil Ecossistemas"]{background:linear-gradient(90deg,#1d2316cc 0%,#1d231666 45%,#1d231600 75%),linear-gradient(0deg,#1d231699 0%,#1d231600 40%)}
+.hero .slide-legenda,.hero .slide-barras{display:none!important}
