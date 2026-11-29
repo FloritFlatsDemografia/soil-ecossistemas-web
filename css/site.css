@@ -675,3 +675,4 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 #orcamento input,#orcamento select,#orcamento textarea{color:var(--tinta)}
 .guias-sec{background:#26300f!important;color:var(--calcario)}
 .guias-sec h2{color:#fff}
+.manut-cta{background:var(--ipe);color:var(--tinta)}.manut-cta:hover{background:#f0c955}

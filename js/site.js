@@ -551,3 +551,5 @@ $$('.sv').forEach(t => t.addEventListener('click', () => { const o = t.classList
   ps.forEach(p => p.classList.add('rv-p'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.4});
   [...hs, ...ps].forEach(e => io.observe(e)); })();
+// Botão de manutenção marca a opção no formulário
+(() => { const b = $('.manut-cta'); if (!b) return; b.addEventListener('click', () => { const c = $$('input[name="servico"]').find(i => i.value === 'Manutenção'); if (c && !c.checked) c.click(); }); })();
