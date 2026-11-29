@@ -542,3 +542,12 @@ $$('.sv').forEach(t => t.addEventListener('click', () => { const o = t.classList
 // Revela raízes da transição e o retrato
 (() => { const els = $$('.corte-solo, .sobre-retrato'); if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('visto'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.3}); els.forEach(e => io.observe(e)); })();
+
+// Transição de texto: títulos palavra a palavra e subtítulos em fade
+(() => { if (!('IntersectionObserver' in window)) return;
+  const hs = $$('main h2').filter(h => !h.children.length && !h.closest('.destaque,.ipes'));
+  hs.forEach(h => { h.innerHTML = h.textContent.trim().split(/\s+/).map((w,i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' '); h.classList.add('rv'); });
+  const ps = $$('.sec-cab p, .perfil-intro p, .sobre h2 ~ p').filter(p => !p.closest('.destaque,.ipes'));
+  ps.forEach(p => p.classList.add('rv-p'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.4});
+  [...hs, ...ps].forEach(e => io.observe(e)); })();

@@ -164,7 +164,7 @@ p{margin:0 0 1em;max-width:62ch}
 }
 
 /* Chuva de ipês + um ipê que nasce e floresce (scroll) */
-.ipes{position:relative;background:var(--folha);color:var(--calcario);height:170vh;--q:0}
+.ipes{position:relative;background:var(--folha);color:var(--calcario);height:115vh;--q:0}
 .ipes-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .ipes-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ipes-in{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;width:min(100% - 2.5rem,var(--wrap))}
@@ -187,7 +187,7 @@ p{margin:0 0 1em;max-width:62ch}
 .ipe-copa .flor circle:nth-child(3){fill:#E9B925}
 .ipe-copa .flor .miolo{fill:#a86f10}
 @media (max-width:860px){
-  .ipes{height:160vh}
+  .ipes{height:110vh}
   .ipes-in{grid-template-columns:1fr;gap:.5rem;align-content:center}
   .ipe{height:40vh;order:-1}
   .ipes .ipes-num{font-size:5.5rem;margin-bottom:.5rem}
@@ -641,6 +641,19 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 /* Serviços: fundo sutil de folhas a traço claro */
 .servicos-sec{background:var(--h-a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23F0F1EA' stroke-opacity='.06' stroke-width='1.4'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px}
 /* Sem zonas brancas: seções claras alternam areia e sálvia */
-#antes-e-depois{background:#B9BF98}
-#duvidas{background:#B9BF98}
 .guias-sec,section[aria-labelledby="t-guias"]{background:var(--fundo-2)}
+
+.ipes-pin{height:62vh;height:62svh;top:19vh}
+#duvidas{background:var(--fundo)}
+#antes-e-depois{background:var(--folha);color:var(--calcario)}
+#antes-e-depois .sec-cab p,#antes-e-depois p{color:#dfe3d2}
+.proj figcaption{background:var(--folha);color:var(--calcario)}
+.proj figcaption h3{color:#fff}
+.proj figcaption span{color:#c9d1b4}
+/* Títulos que sobem palavra a palavra */
+.rv .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.rv .w>span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms)}
+.rv.visto .w>span{transform:none}
+.rv-p{opacity:0;transform:translateY(14px);transition:opacity .8s ease .35s,transform .8s cubic-bezier(.2,.8,.2,1) .35s}
+.rv-p.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv .w>span,.rv-p{transform:none;opacity:1;transition:none}}
