@@ -636,7 +636,7 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .js .sobre-retrato:not(.visto) .serigrafia img{clip-path:inset(100% 9% 0 0)}
 
 /* Projetos: fundo sutil de folhas desenhadas a traço */
-#projetos{background:var(--fundo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%232F3A18' stroke-opacity='.07' stroke-width='1.4'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px}
+#projetos{background:var(--fundo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%232F3A18' stroke-opacity='.2' stroke-width='1.8'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px}
 
 /* Serviços: fundo sutil de folhas a traço claro */
 .servicos-sec{background:var(--h-a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke='%23F0F1EA' stroke-opacity='.06' stroke-width='1.4'%3E%3Cpath d='M60 120c30-60 90-70 120-60-10 50-60 90-120 60zM60 120l120-60'/%3E%3Cpath d='M300 300c-20-50 10-100 50-120 20 40 0 100-50 120zM300 300l50-120'/%3E%3Cpath d='M250 60c40-10 70 10 80 30-30 15-65 5-80-30z'/%3E%3Cpath d='M70 330c10-40 50-55 75-50-5 35-40 60-75 50z'/%3E%3C/svg%3E") 0 0/420px 420px}
