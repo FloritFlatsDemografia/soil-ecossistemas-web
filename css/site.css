@@ -727,3 +727,30 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .hero .slides,.hero [aria-label="Jardins feitos pela Soil Ecossistemas"]>*,.hero [aria-label="Escolher foto"],.hero .legenda,.hero [aria-label="Escolher foto"]~p:not(.credencial){display:none!important}
 .hero [aria-label="Jardins feitos pela Soil Ecossistemas"]{background:linear-gradient(90deg,#1d2316cc 0%,#1d231666 45%,#1d231600 75%),linear-gradient(0deg,#1d231699 0%,#1d231600 40%)}
 .hero .slide-legenda,.hero .slide-barras{display:none!important}
+
+/* Antes da primeira muda: etapas em camadas de solo (acordeão) */
+.pv{background:var(--h-o);color:var(--calcario);padding:clamp(2.5rem,5vw,4rem) 0 clamp(3rem,6vw,5rem)}
+.pv-intro .ponte{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.8vw,1.35rem);color:var(--ipe);margin:0 0 .5rem}
+.pv-intro h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:0}
+.pv-lead{color:#e9e2d3;margin:.8rem 0 0;font-size:1.1rem}
+.pv .det{font-family:var(--serif);font-style:italic;color:#e6dccb;border-left:2px solid var(--ipe);padding-left:.9rem;margin:.6rem 0 0;font-size:1.02rem}
+.pv .nm{font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--ipe);font-variant-numeric:tabular-nums;line-height:.8}
+
+.pa-camadas{margin-top:2rem;border-radius:var(--r);overflow:hidden}
+.pa-camadas details{border-top:1px solid #ffffff14}
+.pa-camadas details:nth-child(1){background:var(--h-o);border-top:0}
+.pa-camadas details:nth-child(1){background:#33291c}
+.pa-camadas details:nth-child(2){background:var(--h-a)}
+.pa-camadas details:nth-child(3){background:var(--h-b)}
+.pa-camadas details:nth-child(4){background:var(--h-c)}
+.pa-camadas summary{list-style:none;display:grid;grid-template-columns:4.2rem 1fr auto;align-items:center;gap:1rem;padding:1.1rem clamp(1rem,3vw,2rem);cursor:pointer}
+.pa-camadas summary::-webkit-details-marker{display:none}
+.pa-camadas .nm{font-size:3.2rem}
+.pa-camadas h3{font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0;letter-spacing:-.02em}
+.pa-camadas summary small{display:block;color:#e9e2d3;font-size:.98rem;font-weight:400;margin-top:.15rem}
+.pa-camadas .mais{width:36px;height:36px;border-radius:50%;border:1.5px solid #ffffff55;display:grid;place-items:center;transition:transform .3s}
+.pa-camadas details[open] .mais{transform:rotate(45deg);border-color:var(--ipe);color:var(--ipe)}
+.pa-corpo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);padding:0 clamp(1rem,3vw,2rem) 1.6rem calc(4.2rem + clamp(1rem,3vw,2rem) + 1rem)}
+.pa-corpo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.pa-corpo p{margin:0;color:#eee7da}
+@media (max-width:700px){.pa-corpo{grid-template-columns:1fr;padding-left:clamp(1rem,3vw,2rem)}.pa-camadas summary{grid-template-columns:3rem 1fr auto}.pa-camadas .nm{font-size:2.4rem}}
