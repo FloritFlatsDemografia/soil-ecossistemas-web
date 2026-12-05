@@ -754,3 +754,7 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .pa-corpo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
 .pa-corpo p{margin:0;color:#eee7da}
 @media (max-width:700px){.pa-corpo{grid-template-columns:1fr;padding-left:clamp(1rem,3vw,2rem)}.pa-camadas summary{grid-template-columns:3rem 1fr auto}.pa-camadas .nm{font-size:2.4rem}}
+
+/* Transição início → solo: borda de folhas entre os dois blocos */
+.corte-solo.folhas-borda{height:160px;margin-top:-88px}
+.perfil-intro{padding-top:0;margin-top:-40px}
