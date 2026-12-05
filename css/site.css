@@ -335,7 +335,7 @@ dialog.ficha::backdrop{background:#1d2316cc;backdrop-filter:blur(3px)}
 .galeria{position:relative;background:#111a0c}
 .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
 .trilho::-webkit-scrollbar{display:none}
-.trilho img{flex:0 0 100%;scroll-snap-align:center;object-fit:contain;width:100%;max-height:calc(100dvh - 2rem);aspect-ratio:1}
+.trilho img,.trilho video{flex:0 0 100%;scroll-snap-align:center;object-fit:contain;width:100%;max-height:calc(100dvh - 2rem);aspect-ratio:1}
 .gal-nav{position:absolute;inset:auto 0 1rem 0;display:flex;justify-content:center;gap:.5rem}
 .gal-nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--fundo);cursor:pointer;display:grid;place-items:center}
 .gal-nav button svg{width:20px;height:20px}
@@ -354,7 +354,7 @@ dialog.ficha::backdrop{background:#1d2316cc;backdrop-filter:blur(3px)}
 .ficha-txt .btn{margin-top:1.6rem}
 @media (max-width:820px){
   .ficha-in{grid-template-columns:1fr;overflow-y:auto}
-  .trilho img{max-height:62dvh}
+  .trilho img,.trilho video{max-height:62dvh}
   .ficha-txt{overflow:visible}
 }
 

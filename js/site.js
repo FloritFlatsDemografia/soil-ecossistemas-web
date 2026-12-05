@@ -17,7 +17,7 @@ const PROJETOS = [
   { id:'jardim-oriental', cat:'jardins',
     titulo:'Jardim oriental', onde:'Residência em Londrina',
     texto:'Bambus para dar altura e privacidade, podocarpos e buxinhos podados em bola e pedras naturais com lanterna japonesa.',
-    fotos:['oriental-1','oriental-2','oriental-3','oriental-4'],
+    fotos:['oriental-1','oriental-2','oriental-3','oriental-4'], video:'jardim-oriental',
     plantas:[['Bambu celestial','Nandina domestica'],['Bambu mossô','Phyllostachys edulis'],['Podocarpo','Podocarpus macrophyllus'],['Buxinho','Buxus sempervirens'],['Pedras naturais','']] },
   { id:'pomar-ecovilas', cat:'pomares',
     titulo:'Pomar em condomínio fechado', onde:'Ecovilas do Lago',
@@ -139,7 +139,7 @@ if (grade) {
       <figure>
         <div class="foto">
           <img src="img/${p.fotos[0]}${p.grande ? '' : '-sm'}.webp" alt="${p.titulo}" loading="lazy" decoding="async" width="${p.grande?1200:600}" height="${p.grande?1200:600}">
-          <span class="n">${p.fotos.length} fotos</span>
+          <span class="n">${p.fotos.length} fotos${p.video ? ' + vídeo' : ''}</span>
           ${p.plantas.length ? `<span class="etiqueta" aria-hidden="true"><b>Composição</b>${p.plantas.slice(0,3).map(x => x[0]).join(', ')}${p.plantas.length > 3 ? ` e mais ${p.plantas.length - 3}` : ''}</span>` : ''}
         </div>
         <figcaption><h3>${p.titulo}</h3><span>${CATS[p.cat]}</span></figcaption>
@@ -160,14 +160,16 @@ if (grade) {
       <div class="composicao"><h4>Composição</h4><ul>
         ${p.plantas.map(([n, c]) => `<li>${n}${c ? `<i>${c}</i>` : ''}</li>`).join('')}
       </ul></div>` : '';
+    const total = p.fotos.length + (p.video ? 1 : 0);
     dlg.innerHTML = `
       <button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="ficha-in">
         <div class="galeria">
           <div class="trilho" tabindex="0" aria-label="Fotos do projeto">
-            ${p.fotos.map((f, i) => `<img src="img/${f}.webp" alt="${p.titulo}, foto ${i + 1}" loading="${i ? 'lazy' : 'eager'}">`).join('')}
+            ${p.video ? `<video src="video/${p.video}.mp4" poster="video/${p.video}.webp" muted loop playsinline preload="metadata" ${matchMedia('(prefers-reduced-motion: reduce)').matches ? 'controls' : 'autoplay'} aria-label="Vídeo do projeto ${p.titulo}"></video>` : ''}
+            ${p.fotos.map((f, i) => `<img src="img/${f}.webp" alt="${p.titulo}, foto ${i + 1}" loading="${i || p.video ? 'lazy' : 'eager'}">`).join('')}
           </div>
-          ${p.fotos.length > 1 ? `<span class="gal-cont">1 / ${p.fotos.length}</span>
+          ${total > 1 ? `<span class="gal-cont">1 / ${total}</span>
           <div class="gal-nav"><button type="button" data-d="-1" aria-label="Foto anterior">${ICO.esq}</button><button type="button" data-d="1" aria-label="Próxima foto">${ICO.dir}</button></div>` : ''}
         </div>
         <div class="ficha-txt">
@@ -181,7 +183,7 @@ if (grade) {
     dlg.setAttribute('aria-labelledby', 'ficha-titulo');
     const trilho = $('.trilho', dlg), cont = $('.gal-cont', dlg);
     $$('.gal-nav button', dlg).forEach(b => b.addEventListener('click', () => trilho.scrollBy({left: trilho.clientWidth * +b.dataset.d, behavior:'smooth'})));
-    trilho.addEventListener('scroll', () => { if (cont) cont.textContent = `${Math.round(trilho.scrollLeft / trilho.clientWidth) + 1} / ${p.fotos.length}`; }, {passive:true});
+    trilho.addEventListener('scroll', () => { if (cont) cont.textContent = `${Math.round(trilho.scrollLeft / trilho.clientWidth) + 1} / ${total}`; }, {passive:true});
     trilho.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); trilho.scrollBy({left: trilho.clientWidth * (e.key === 'ArrowRight' ? 1 : -1), behavior:'smooth'}); }});
     $('.fecha', dlg).addEventListener('click', () => dlg.close());
     dlg.showModal();
