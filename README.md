@@ -1,7 +1,7 @@
 # Soil Ecossistemas Paisagismo – web
 
 Web estática (HTML, CSS y JS sin dependencias) publicada con GitHub Pages:
-https://floritflatsdemografia.github.io/soil-ecossistemas-web/
+https://soilecossistemas.com.br/
 
 ## Estructura
 - `index.html` – página principal

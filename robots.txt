@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://floritflatsdemografia.github.io/soil-ecossistemas-web/sitemap.xml
+Sitemap: https://soilecossistemas.com.br/sitemap.xml
