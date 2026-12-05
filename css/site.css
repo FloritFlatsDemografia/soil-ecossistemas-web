@@ -759,3 +759,4 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .corte-solo.folhas-borda{height:160px;margin-top:-88px}
 .perfil-intro{padding-top:0;margin-top:-40px}
 .hero .wrap{padding-bottom:clamp(5.5rem,12vh,8rem)}
+.corte-solo.folhas-borda svg{overflow:visible}
