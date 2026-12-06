@@ -16,11 +16,12 @@
 <link rel="apple-touch-icon" href="img/icone-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=53">
-<link rel="preload" as="image" href="img/slide-bromelias.webp" media="(min-width:701px)">
-<link rel="preload" as="image" href="img/slide-bromelias-m.webp" media="(max-width:700px)">
-<script>try{if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap"></noscript>
+<link rel="stylesheet" href="css/site.css?v=54">
+<link rel="preload" as="image" href="img/hero-fixa.webp?v=2" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-fixa-m.webp?v=2" media="(max-width:700px)" fetchpriority="high">
+<script>try{if(/[?&](gclid|gbraid|wbraid|utm_[a-z]+)=/.test(location.search))sessionStorage.setItem("soil-intro","1");if(!sessionStorage.getItem("soil-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("com-intro")}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://soilecossistemas.com.br/#empresa",
 "name":"Soil Ecossistemas Paisagismo","description":"Projeto, implantação e manutenção de jardins, pomares, hortas e arborização em Londrina.",
@@ -73,7 +74,7 @@
 <header class="topo sobre-hero">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Soil Ecossistemas, início">
-      <img class="logo-e" src="img/logo-escuro.png" alt="" width="590" height="795"><img class="logo-c" src="img/logo-claro.png" alt="" width="590" height="795">
+      <img class="logo-e" src="img/logo-escuro-sm.webp" alt="" width="590" height="795"><img class="logo-c" src="img/logo-claro-sm.webp" alt="" width="590" height="795">
       <span>Soil Ecossistemas<small>Paisagismo em Londrina</small></span>
     </a>
     <nav class="menu" id="menu" aria-label="Principal">
@@ -97,27 +98,27 @@
   <div class="slides" aria-roledescription="carrossel" aria-label="Jardins feitos pela Soil Ecossistemas">
     <picture class="slide ativo" data-legenda="Bromélias guzmânia e monstera, residência em Londrina">
       <source media="(max-width:700px)" srcset="img/slide-bromelias-m.webp">
-      <img src="img/slide-bromelias.webp" alt="Canteiro com bromélias vermelhas em forma de estrela e folhagens" width="1440" height="810" fetchpriority="high">
+      <img src="img/slide-bromelias.webp" alt="Canteiro com bromélias vermelhas em forma de estrela e folhagens" width="1440" height="810" loading="lazy" decoding="async">
     </picture>
     <picture class="slide" data-legenda="Podocarpos no muro e palmeira rabo-de-raposa">
       <source media="(max-width:700px)" srcset="img/slide-palmeiras-m.webp">
-      <img src="img/slide-palmeiras.webp" alt="Palmeira e podocarpos plantados junto a muro branco, com ciprestes e céu azul ao fundo" width="1440" height="810" fetchpriority="low" decoding="async">
+      <img src="img/slide-palmeiras.webp" alt="Palmeira e podocarpos plantados junto a muro branco, com ciprestes e céu azul ao fundo" width="1440" height="810" loading="lazy" decoding="async">
     </picture>
     <picture class="slide" data-legenda="Jardim oriental com bambus, buxinhos e pedras">
       <source media="(max-width:700px)" srcset="img/slide-oriental-m.webp">
-      <img src="img/slide-oriental.webp" alt="Jardim oriental com lanternas de pedra, buxinhos em bola e bambus" width="1440" height="810" fetchpriority="low" decoding="async">
+      <img src="img/slide-oriental.webp" alt="Jardim oriental com lanternas de pedra, buxinhos em bola e bambus" width="1440" height="810" loading="lazy" decoding="async">
     </picture>
     <picture class="slide" data-legenda="Oliveiras de 30 anos transplantadas">
       <source media="(max-width:700px)" srcset="img/slide-oliveiras-m.webp">
-      <img src="img/slide-oliveiras.webp" alt="Oliveira adulta de tronco retorcido plantada junto à grade" width="1440" height="810" fetchpriority="low" decoding="async">
+      <img src="img/slide-oliveiras.webp" alt="Oliveira adulta de tronco retorcido plantada junto à grade" width="1440" height="810" loading="lazy" decoding="async">
     </picture>
     <picture class="slide" data-legenda="Pomar implantado no Ecovilas do Lago">
       <source media="(max-width:700px)" srcset="img/slide-pomar-m.webp">
-      <img src="img/slide-pomar.webp" alt="Terreno com mudas de frutíferas e o lago ao fundo" width="1440" height="810" fetchpriority="low" decoding="async">
+      <img src="img/slide-pomar.webp" alt="Terreno com mudas de frutíferas e o lago ao fundo" width="1440" height="810" loading="lazy" decoding="async">
     </picture>
     <picture class="slide" data-legenda="Canteiro de folhagens e cordilines junto ao muro">
       <source media="(max-width:700px)" srcset="img/slide-jardim-m.webp">
-      <img src="img/slide-jardim.webp" alt="Jardim com gramado, palmeira e cordilines vermelhas junto ao muro" width="1440" height="810" fetchpriority="low" decoding="async">
+      <img src="img/slide-jardim.webp" alt="Jardim com gramado, palmeira e cordilines vermelhas junto ao muro" width="1440" height="810" loading="lazy" decoding="async">
     </picture>
   </div>
   <div class="wrap">
@@ -139,7 +140,7 @@
         <button type="button" aria-label="Foto 5"><span></span></button>
         <button type="button" aria-label="Foto 6"><span></span></button>
       </div>
-      <p class="credencial"><img src="img/logo-claro.png" alt="" width="40" height="54">Leonardo Mendes, engenheiro agrônomo<br>CREA-PR 169381/D</p>
+      <p class="credencial"><img src="img/logo-claro-sm.webp" alt="" width="40" height="54">Leonardo Mendes, engenheiro agrônomo<br>CREA-PR 169381/D</p>
     </div>
   </div>
 </section>
@@ -176,7 +177,7 @@
         <blockquote>“Está lindo mesmo! Estamos amando.”</blockquote>
         <figcaption>Cliente de Londrina, depois da implantação do jardim</figcaption>
       </figure>
-      <div class="selo"><img src="img/logo-claro.png" alt="" width="56" height="75"><span>Soil Ecossistemas Paisagismo<br>Transformando espaços, cultivando vida.</span></div>
+      <div class="selo"><img src="img/logo-claro-sm.webp" alt="" width="56" height="75"><span>Soil Ecossistemas Paisagismo<br>Transformando espaços, cultivando vida.</span></div>
     </div>
   </div>
 </section>
@@ -207,8 +208,8 @@
       <p class="ad-legenda" aria-live="polite">Floreira vazia da garagem plantada com agapantos e trepadeira para o pergolado.</p>
     </div>
     <div class="ad" style="--p:50%;--pv:50">
-      <img class="ad-depois" src="img/depois-garagem.webp" alt="Depois: floreira da garagem plantada com agapantos" width="1000" height="1000">
-      <img class="ad-antes" src="img/antes-garagem.webp" alt="Antes: floreira vazia na garagem" width="1000" height="1000">
+      <img class="ad-depois" loading="lazy" src="img/depois-garagem.webp" alt="Depois: floreira da garagem plantada com agapantos" width="1000" height="1000">
+      <img class="ad-antes" loading="lazy" src="img/antes-garagem.webp" alt="Antes: floreira vazia na garagem" width="1000" height="1000">
       <span class="ad-rot ad-rot-a">Antes</span><span class="ad-rot ad-rot-d">Depois</span>
       <span class="ad-linha" aria-hidden="true">
         <i class="broto" style="--t:.15;top:12%"></i><i class="broto e" style="--t:.3;top:26%"></i><i class="broto" style="--t:.45;top:40%"></i><i class="broto e" style="--t:.6;top:64%"></i><i class="broto" style="--t:.72;top:78%"></i><i class="broto e" style="--t:.85;top:90%"></i>
@@ -222,7 +223,7 @@
 <section class="destaque" id="destaque" aria-labelledby="t-dest">
   <div class="destaque-pin">
     <div class="destaque-foto">
-      <img src="img/destaque-casa.webp?v=45" srcset="img/destaque-casa-sm.webp?v=45 800w, img/destaque-casa.webp?v=45 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" decoding="async">
+      <img src="img/destaque-casa.webp?v=45" srcset="img/destaque-casa-sm.webp?v=45 800w, img/destaque-casa.webp?v=45 1440w" sizes="100vw" alt="Vista aérea de casa em Londrina com gramado, palmeiras rabo-de-raposa e piscina" width="1440" height="1440" loading="lazy" decoding="async">
     </div>
     <div class="wrap destaque-txt"><div class="destaque-caixa">
       <h2 id="t-dest">3.000 m² de jardim, do papel à grama.</h2>
@@ -427,7 +428,7 @@
 <footer class="rodape">
   <div class="wrap">
     <div>
-      <img src="img/logo-claro.png" alt="Soil Ecossistemas Paisagismo" width="84" height="113">
+      <img src="img/logo-claro-sm.webp" alt="Soil Ecossistemas Paisagismo" width="84" height="113">
       <p>Projeto, implantação e manutenção de jardins em Londrina, PR.<br>Leonardo Mendes, engenheiro agrônomo, CREA-PR 169381/D.</p>
     </div>
     <div>
@@ -460,6 +461,6 @@
   <ol class="trep-folhas"></ol>
 </nav>
 <div class="beija-flor" aria-hidden="true"><svg viewBox="0 0 120 80"><g class="bf-corpo"><path class="bf-cauda" d="M30 44L4 54 8 46 2 40 30 38Z"/><ellipse class="bf-tronco" cx="48" cy="42" rx="22" ry="11" transform="rotate(-12 48 42)"/><circle class="bf-cabeca" cx="70" cy="33" r="9"/><path class="bf-bico" d="M78 31L116 25 79 35Z"/><circle class="bf-olho" cx="73" cy="31" r="1.6"/><path class="bf-gola" d="M64 38q6 6 12 0q-4 8-12 0Z"/></g><g class="bf-asa"><path d="M50 36C44 14 52 2 70 0 64 12 60 24 54 38Z"/></g></svg></div>
-<script src="js/site.js?v=46"></script>
+<script src="js/site.js?v=47"></script>
 </body>
 </html>

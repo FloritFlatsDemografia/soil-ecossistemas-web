@@ -248,8 +248,10 @@ if (ad) {
     leg.textContent = b.dataset.legenda;
     range.value = 50; pos(50);
   }));
-  // pré-carrega os outros pares
-  ['faixa','garagem'].forEach(k => ['antes','depois'].forEach(t => { const i = new Image(); i.src = `img/${t}-${k}.webp`; }));
+  // pré-carrega os outros pares só quando a seção chega perto da tela
+  const preAd = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; preAd.disconnect();
+    ['faixa','garagem'].forEach(k => ['antes','depois'].forEach(t => { const i = new Image(); i.src = `img/${t}-${k}.webp`; })); }, { rootMargin: '600px 0px' });
+  preAd.observe(ad);
 }
 
 
