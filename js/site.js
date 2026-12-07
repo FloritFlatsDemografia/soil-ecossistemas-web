@@ -84,7 +84,12 @@ const CATS = {jardins:'Jardim', pomares:'Pomar e horta', arvores:'Árvores', man
 /* ===== Daqui para baixo não precisa mexer ===== */
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
-const waLink = (txt) => `https://wa.me/${CONTATO.whatsapp}` + (txt ? `?text=${encodeURIComponent(txt)}` : '');
+// Quem chegou por anúncio do Google (marcado em medicao.js): a mensagem já avisa o Leonardo
+const doAnuncio = () => { try { return sessionStorage.getItem('soil-ads') === '1'; } catch (e) { return false; } };
+const waLink = (txt) => {
+  if (doAnuncio()) txt = txt ? txt.replace(/^Olá, Leonardo!/, 'Olá, Leonardo! Vi o anúncio no Google.') : 'Olá, Leonardo! Vi o anúncio no Google.';
+  return `https://wa.me/${CONTATO.whatsapp}` + (txt ? `?text=${encodeURIComponent(txt)}` : '');
+};
 const ICO = {
   esq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>',
   dir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>',
