@@ -836,3 +836,4 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 
 
 @media (max-width:700px){.prova-num{grid-template-columns:repeat(2,1fr)}}
+.prova-num b{white-space:nowrap}.prova-num li{min-width:0}
