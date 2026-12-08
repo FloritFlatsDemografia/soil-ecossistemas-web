@@ -881,3 +881,4 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .mes{color:#2a2414}.mes h3{color:#2a2414}
 .mes-agora{position:static;display:inline-block;margin-bottom:.5rem}
 .mes.agora{background:#3a4a22;border-color:var(--ipe)}
+html,body{overflow-x:clip}
