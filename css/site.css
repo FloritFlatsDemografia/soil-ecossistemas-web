@@ -783,3 +783,45 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
   .hero-acoes .btn{justify-content:center;text-align:center}
   .credencial{background:#1d2316b3}
 }
+
+/* Celular: barra fixa de contato */
+.barra-contato{display:none}
+@media (max-width:700px){
+  .barra-contato{display:grid;grid-template-columns:1.5fr 1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:var(--folha,#2F3A18);box-shadow:0 -6px 20px #1d231640}
+  .barra-contato a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;border-radius:999px;font-weight:700;font-size:1.02rem;text-decoration:none}
+  .barra-contato svg{width:21px;height:21px;flex:none}
+  .bc-wa{background:#2f7d45;color:#fff}
+  .bc-tel{color:var(--calcario,#F0F1EA);border:2px solid #ffffff59}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .wa{display:none!important}
+  .cookies{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+}
+
+/* Celular: formulário curto (serviço e bairro; o resto se conversa no WhatsApp) */
+@media (max-width:700px){
+  #form-orc .jardim-vivo,
+  #form-orc .campos label:has(select[name="imovel"]),
+  #form-orc .campos label:has(select[name="area"]),
+  #form-orc .campos label:has(input[name="nome"]),
+  #form-orc > label:has(textarea){display:none}
+  #form-orc .campos{grid-template-columns:1fr}
+  #form-orc button[type="submit"]{width:100%;justify-content:center;min-height:54px;font-size:1.05rem}
+}
+
+/* Prova social logo depois da capa */
+.provas{background:#1d2316;color:var(--calcario,#F0F1EA);padding:2.2rem 0 6.5rem;position:relative;z-index:1}
+.provas .wrap{display:grid;grid-template-columns:1.1fr 1.4fr;gap:2rem;align-items:center}
+.prova-cit{margin:0}
+.prova-cit blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2}
+.prova-cit figcaption{margin-top:.5rem;color:#c9d1b4;font-size:.92rem}
+.prova-num{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.prova-num li{border-left:2px solid var(--ipe,#E8B931);padding-left:.8rem}
+.prova-num b{display:block;font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.prova-num span{display:block;color:#d9dfcc;font-size:.88rem;line-height:1.35;margin-top:.2rem}
+@media (max-width:700px){
+  .provas{padding:1.6rem 0 6rem}
+  .provas .wrap{grid-template-columns:1fr;gap:1.3rem}
+  .prova-num{gap:.7rem}
+  .prova-num b{font-size:1.25rem}
+  .prova-num span{font-size:.8rem}
+}

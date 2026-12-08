@@ -117,6 +117,16 @@ document.documentElement.classList.add('js');
 })();
 
 // Links de contato espalhados pela página
+// Celular: barra fixa com WhatsApp e Ligar em todas as páginas
+(() => {
+  const fl = $('.wa');
+  const bar = document.createElement('nav');
+  bar.className = 'barra-contato'; bar.setAttribute('aria-label', 'Contato rápido');
+  bar.innerHTML = `<a class="bc-wa">${ICO.wa}WhatsApp</a><a class="bc-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Ligar</a>`;
+  $('.bc-wa', bar).dataset.wa = (fl && fl.dataset.wa) || 'Olá, Leonardo! Vim pelo site da Soil Ecossistemas.';
+  $('.bc-tel', bar).href = 'tel:+' + CONTATO.whatsapp;
+  document.body.appendChild(bar);
+})();
 $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 $$('[data-tel]').forEach(a => { a.href = 'tel:+' + CONTATO.whatsapp; a.textContent = CONTATO.telefone; });
 $$('[data-email]').forEach(a => { a.href = 'mailto:' + CONTATO.email; a.textContent = CONTATO.email; });
