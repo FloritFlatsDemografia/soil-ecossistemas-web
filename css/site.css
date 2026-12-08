@@ -857,7 +857,7 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .hist-card:hover{transform:translateY(-4px)}
 .hist-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .hist-card div{padding:1rem 1.2rem 1.3rem}
-.hist-card h2{font-size:1.25rem;margin:0 0 .4rem}
+.hist-card h3{font-size:1.25rem;margin:0 0 .4rem}
 .hist-card p{margin:0;font-size:.95rem;color:var(--tinta-2)}
 .hist-cta{margin:2.5rem 0 1rem;padding:1.4rem 1.5rem;border-radius:var(--r);background:var(--folha);color:var(--calcario);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .hist-cta p{margin:0;font-weight:600}
