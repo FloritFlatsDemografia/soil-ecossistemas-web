@@ -584,3 +584,5 @@ $$('.sv').forEach(t => t.addEventListener('click', () => { const o = t.classList
  ['tesoura','<g class="l1"><path d="M30 34L56 20"/><circle cx="20" cy="40" r="6"/><path d="M25 37l5-3"/></g><g class="l2"><path d="M30 34L56 48"/><circle cx="20" cy="28" r="6"/><path d="M25 31l5 3"/></g><path class="folha" d="M50 12c4-6 10-6 12-4-2 5-8 7-12 4z"/>']];
  $$('.camada .num').forEach((n, i) => { const c = IC[i]; if (!c) return;
    n.insertAdjacentHTML('beforeend', `<span class="num-ico ico-${c[0]}" aria-hidden="true"><svg viewBox="0 0 64 64">${c[1]}</svg></span>`); }); })();
+
+(()=>{const m=new Date().getMonth()+1;document.querySelectorAll('.flor-tab [data-m="'+m+'"]').forEach(e=>e.classList.add('hoje'));const n=[...document.querySelectorAll('.flor-tab tbody tr')].filter(r=>r.querySelector('td.on.hoje')).map(r=>r.querySelector('th').textContent);const a=document.querySelector('.flor-agora');if(a&&n.length)a.textContent='Florindo agora: '+n.join(', ')+'.';})();
