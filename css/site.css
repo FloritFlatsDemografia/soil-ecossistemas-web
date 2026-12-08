@@ -924,3 +924,5 @@ html,body{overflow-x:clip}
 #projetos .proj img{aspect-ratio:4/3}
 nav[aria-label="Navegação pela página"]{display:none!important}
 #projetos,.servicos-sec{background-image:none!important}
+.trepadeira{display:none!important}
+#projetos .proj:not(.grande) img{height:auto}
