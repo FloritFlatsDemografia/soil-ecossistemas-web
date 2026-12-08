@@ -926,3 +926,5 @@ nav[aria-label="Navegação pela página"]{display:none!important}
 #projetos,.servicos-sec{background-image:none!important}
 .trepadeira{display:none!important}
 #projetos .proj:not(.grande) img{height:auto}
+.artigo h3{font-size:1.2rem;margin:1.6rem 0 .4rem}
+.artigo ul li{margin-bottom:.5rem}
