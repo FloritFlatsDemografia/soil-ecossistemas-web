@@ -441,7 +441,7 @@ $$('.servico svg *').forEach(el => el.setAttribute('pathLength', '1'));
 // Trepadeira: cresce com a página; cada folha leva a uma seção
 (() => {
   const nav = $('.trepadeira'); if (!nav) return;
-  const SEC = [['inicio','Semente · início'],['servicos','Serviços'],['projetos','Copa · projetos'],['antes-e-depois','Fruto · antes e depois'],['como-trabalhamos','Raiz · como trabalhamos'],['manutencao','Cuidado · manutenção'],['sobre','Quem planta'],['orcamento','Seu jardim · orçamento']]
+  const SEC = [['inicio','Semente · início'],['sobre','Quem planta'],['servicos','Serviços'],['projetos','Copa · projetos'],['como-trabalhamos','Raiz · como trabalhamos'],['manutencao','Cuidado · manutenção'],['orcamento','Seu jardim · orçamento'],['antes-e-depois','Fruto · antes e depois']]
     .map(([id, nome]) => [document.getElementById(id), nome]).filter(([el]) => el);
   const ol = $('.trep-folhas', nav);
   const total = () => document.documentElement.scrollHeight - innerHeight;
