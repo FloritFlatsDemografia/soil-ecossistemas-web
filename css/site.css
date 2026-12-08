@@ -878,3 +878,6 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .mes.agora h3{color:var(--calcario)}
 .mes-agora{position:absolute;top:1rem;right:1rem;font-size:.75rem;background:var(--ipe);color:#2b2410;padding:.15rem .6rem;border-radius:99px}
 @media(max-width:600px){.meses{grid-template-columns:repeat(2,1fr);gap:.6rem}.mes{padding:.9rem}.mes li{font-size:.85rem}.mes svg{width:24px;height:24px}.mes-agora{position:static;display:inline-block;margin-bottom:.4rem}}
+.mes{color:#2a2414}.mes h3{color:#2a2414}
+.mes-agora{position:static;display:inline-block;margin-bottom:.5rem}
+.mes.agora{background:#3a4a22;border-color:var(--ipe)}
