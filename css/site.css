@@ -862,3 +862,19 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .hist-cta{margin:2.5rem 0 1rem;padding:1.4rem 1.5rem;border-radius:var(--r);background:var(--folha);color:var(--calcario);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .hist-cta p{margin:0;font-weight:600}
 .flor-nota a{color:var(--ipe)}
+
+/* largura total */
+:root{--wrap:1680px}
+.wrap{width:min(100% - clamp(1.5rem,6vw,7rem),var(--wrap))}
+.artigo .wrap{max-width:860px}
+/* calendário de floração */
+.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:2rem}
+.mes{position:relative;background:var(--fundo-2);border-radius:var(--r);padding:1.2rem 1.2rem 1.3rem;border:2px solid transparent}
+.mes h3{font-size:1.15rem;margin:0 0 .8rem}
+.mes ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mes li{display:flex;align-items:center;gap:.6rem;font-size:.95rem}
+.mes svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 1px 1px rgba(60,40,10,.25))}
+.mes.agora{border-color:var(--folha);background:var(--folha);color:var(--calcario)}
+.mes.agora h3{color:var(--calcario)}
+.mes-agora{position:absolute;top:1rem;right:1rem;font-size:.75rem;background:var(--ipe);color:#2b2410;padding:.15rem .6rem;border-radius:99px}
+@media(max-width:600px){.meses{grid-template-columns:repeat(2,1fr);gap:.6rem}.mes{padding:.9rem}.mes li{font-size:.85rem}.mes svg{width:24px;height:24px}.mes-agora{position:static;display:inline-block;margin-bottom:.4rem}}
