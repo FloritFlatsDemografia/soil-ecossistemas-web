@@ -827,3 +827,6 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 }
 .sv-link{text-decoration:none;color:inherit;display:block}
 .sv-link p{max-height:8em!important;opacity:1!important;margin-top:.5rem!important}
+/* Menos espaço entre a faixa de provas e o método */
+.provas + .perfil .corte-solo{display:none}
+.provas + .perfil .perfil-intro{padding-top:clamp(2.5rem,5vw,4rem)}
