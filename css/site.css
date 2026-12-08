@@ -825,3 +825,5 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
   .prova-num b{font-size:1.25rem}
   .prova-num span{font-size:.8rem}
 }
+.sv-link{text-decoration:none;color:inherit;display:block}
+.sv-link p{max-height:8em!important;opacity:1!important;margin-top:.5rem!important}
