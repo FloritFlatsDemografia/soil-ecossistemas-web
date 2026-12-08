@@ -8,7 +8,7 @@ https://soilecossistemas.com.br/
 - `css/site.css` – todos los estilos (colores al principio, en `:root`)
 - `js/site.js` – contacto, lista de proyectos y formulario de presupuesto
 - `img/` – fotos en `.webp`, cada una en dos tamaños: `nombre.webp` (1200 px) y `nombre-sm.webp` (600 px)
-- Guías para Google: `paisagismo-em-londrina.html`, `manutencao-de-jardim-londrina.html`, `pomar-e-horta-em-casa.html`
+- Guías para Google: `paisagismo-em-londrina.html`, `manutencao-de-jardim-londrina.html`, `jardinagem-para-condominios-londrina.html`, `pomar-e-horta-em-casa.html`
 - `privacidade.html`, `404.html`, `sitemap.xml`, `robots.txt`
 
 ## Cambiar WhatsApp, teléfono o email
