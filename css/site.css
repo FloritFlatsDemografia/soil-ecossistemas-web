@@ -445,7 +445,7 @@ legend,.orc label>span{font-weight:600;display:block;margin-bottom:.6rem}
 .duvidas details p{margin:.8rem 0 0;color:var(--tinta-2)}
 
 /* Guias */
-.guias{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.guias{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
 .guia{display:block;text-decoration:none;padding:1.5rem;border-radius:var(--r);background:var(--fundo-2);transition:background .2s}
 .guia:hover{background:var(--salvia)}
 .guia h3{margin-bottom:.5rem}
